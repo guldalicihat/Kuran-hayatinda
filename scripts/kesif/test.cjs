@@ -16,3 +16,5 @@ assert(e.search('أَقِمِ ٱلصَّلَوٰةَ','phrase',{exact:false}).n>
 console.log('21 assertions passed; equal lemma groups >=20:',e.equalPairs('lemma').length,'pairs:',e.equalPairs('lemma').reduce((n,v)=>n+v.pairs,0));
 console.log('Shared angel/devil verses:',e.compare(e.search('مَلَك','lemma',{exact:true}),e.search('شَيْطان','lemma',{exact:true})).shared.map(v=>v.s+':'+v.a));
 console.log('Sabır related:',e.related(e.search('صبر','root')).slice(0,5));
+
+const repeated=e.repeatedPhrases(7,4);assert(repeated.some(x=>x.phrase==='إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍ لِّكُلِّ صَبَّارٍ شَكُورٍ'&&x.n===4));assert.equal(e.search('إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍ لِّكُلِّ صَبَّارٍ شَكُورٍ','phrase',{exact:true}).results.length,4);console.log('Tekrarlanan ifade doğrulandı.');

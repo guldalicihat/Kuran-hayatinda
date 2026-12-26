@@ -46,7 +46,15 @@ function create(d){
  function compare(x,y){const b=new Set(y.results.map(v=>v.vi));return {shared:x.results.filter(v=>b.has(v.vi)),difference:x.n-y.n}}
  function equalPairs(mode,min=20){const map=mode==="root"?rootStats:lemmaStats;const groups=new Map();for(const [value,v] of map)if(v.n>=min){if(!groups.has(v.n))groups.set(v.n,[]);groups.get(v.n).push(value)}
  return Array.from(groups,([n,values])=>({n,values:values.sort((a,b)=>a.localeCompare(b)),pairs:values.length*(values.length-1)/2})).filter(v=>v.values.length>1).sort((a,b)=>b.n-a.n)}
- return {d,T,V,vals,search,related,compare,equalPairs,rootStats,lemmaStats};
+ function repeatedPhrases(length=5,min=3){
+   if(!Number.isInteger(length)||length<2||length>8||!Number.isInteger(min)||min<2)return [];
+   const map=new Map();
+   for(const [s,a,ids] of V)for(let i=0;i<=ids.length-length;i++){
+     const parts=ids.slice(i,i+length).map(j=>T[j][0]);const phrase=parts.join(' ');let row=map.get(phrase);if(!row)map.set(phrase,row={phrase,n:0,refs:new Set()});row.n++;row.refs.add(s+':'+a);
+   }
+   return Array.from(map.values()).filter(x=>x.n>=min&&x.refs.size>=2).sort((a,b)=>b.n-a.n||b.refs.size-a.refs.size||a.phrase.localeCompare(b.phrase));
+ }
+ return {d,T,V,vals,search,related,compare,equalPairs,repeatedPhrases,rootStats,lemmaStats};
 }
 g.Kesif={create,strip,DICT};
 if(typeof module!=="undefined")module.exports=g.Kesif;
