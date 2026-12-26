@@ -18,3 +18,16 @@ console.log('Shared angel/devil verses:',e.compare(e.search('مَلَك','lemma'
 console.log('Sabır related:',e.related(e.search('صبر','root')).slice(0,5));
 
 const repeated=e.repeatedPhrases(7,4);assert(repeated.some(x=>x.phrase==='إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍ لِّكُلِّ صَبَّارٍ شَكُورٍ'&&x.n===4));assert.equal(e.search('إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍ لِّكُلِّ صَبَّارٍ شَكُورٍ','phrase',{exact:true}).results.length,4);console.log('Tekrarlanan ifade doğrulandı.');
+
+const meals=JSON.parse(fs.readFileSync(path.join(__dirname,'../../public/data/kesif-meal.json'),'utf8'));
+assert.equal(meals.meals.length,6236);
+assert.equal(e.search('Melek','auto',{mealData:meals}).n,88);
+assert.equal(e.search('Şeytan','auto',{mealData:meals}).n,88);
+assert.equal(e.search('Ticaret','auto',{mealData:meals}).n,9);
+assert.equal(e.search('çok sabreden','auto',{mealData:meals}).n,4);
+assert.equal(e.search('haksızlık','auto',{mealData:meals}).n,31);
+assert(e.search('anne baba','meal-prefix',{mealData:meals}).n>0);
+assert(e.search('gemi','meal-prefix',{mealData:meals}).n>=e.search('gemi','meal',{mealData:meals}).n);
+assert.equal(e.search('borç','auto',{mealData:meals}).spec.mode,'meal');
+assert(e.candidateRoots('ticaret',meals).some(x=>x.root==='تجر'));
+console.log('10 Türkçe arama ve kök öneri testleri geçti.');

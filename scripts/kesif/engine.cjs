@@ -4,23 +4,41 @@ const strip=s=>String(s).normalize("NFC").replace(/[\u0610-\u061a\u064b-\u065f\u
 const normTR=s=>String(s).toLocaleLowerCase("tr-TR").trim();
 const DICT=[
 ["Namaz / salât","lemma","صَلاة"],["Namaz ve salât kökü (صلو)","root","صلو"],["Namaz ile ilişkili diğer kök (صلي)","root","صلي"],
-["Sabır","root","صبر"],["Şükür","root","شكر"],["Rahmet","root","رحم"],["Adalet","root","عدل"],["Zulüm","root","ظلم"],["Dua","root","دعو"],["Bağışlanma","root","غفر"],["İman","root","أمن"],["İnfak","root","نفق"],["Zekât","lemma","زَكاة"],["Dünya","lemma","دُنْيا"],["Ahir / son (tüm lemma kullanımları)","lemma","آخِر"],["Melek","lemma","مَلَك"],["Şeytan","lemma","شَيْطان"],["Hayat","lemma","حَياة"],["Ölüm","lemma","مَوْت"],["Gün","lemma","يَوْم"],["Ay (takvim)","lemma","شَهْر"],["Erkek / adam","lemma","رَجُل"],["Allah","lemma","اللَّه"],["Tesbih","root","سبح"],["Hamd","root","حمد"],["Secde","root","سجد"],["Rükû","root","ركع"],["Kıyam / ikame","root","قوم"],["Tövbe","root","توب"],["Tevekkül","root","وكل"],["Tevhit / bir","root","وحد"],["İlim","root","علم"],["Hidayet","root","هدي"],["Hak","root","حقق"],["Hakikat / gerçek","root","حقق"],["Doğruluk","root","صدق"],["Yalan","root","كذب"],["Cennet / bahçe kökü","root","جنن"],["Ateş","lemma","نار"],["Nimet","root","نعم"],["Rızık","root","رزق"],["Kalp","root","قلب"]];
+["Sabır","root","صبر"],["Şükür","root","شكر"],["Rahmet","root","رحم"],["Adalet","root","عدل"],["Zulüm","root","ظلم"],["Dua","root","دعو"],["Bağışlanma","root","غفر"],["İman","root","أمن"],["İnfak","root","نفق"],["Zekât","lemma","زَكاة"],["Dünya","lemma","دُنْيا"],["Ahir / son (tüm lemma kullanımları)","lemma","آخِر"],["Melek","lemma","مَلَك"],["Şeytan","lemma","شَيْطان"],["Hayat","lemma","حَياة"],["Ölüm","lemma","مَوْت"],["Gün","lemma","يَوْم"],["Ay (takvim)","lemma","شَهْر"],["Erkek / adam","lemma","رَجُل"],["Allah","lemma","اللَّه"],["Tesbih","root","سبح"],["Hamd","root","حمد"],["Secde","root","سجد"],["Rükû","root","ركع"],["Kıyam / ikame","root","قوم"],["Tövbe","root","توب"],["Tevekkül","root","وكل"],["Tevhit / bir","root","وحد"],["İlim","root","علم"],["Hidayet","root","هدي"],["Hak","root","حقق"],["Hakikat / gerçek","root","حقق"],["Doğruluk","root","صدق"],["Yalan","root","كذب"],["Cennet / bahçe kökü","root","جنن"],["Ateş","lemma","نار"],["Nimet","root","نعم"],["Rızık","root","رزق"],["Kalp","root","قلب"],
+["Ticaret","root","تجر"],["Alışveriş","root","بيع"],["Para / mal","lemma","مال"],["Yetim","root","يتم"],["Anne","lemma","أُمّ"],["Baba","lemma","أَب"],["Aile","root","أهل"],["Merhamet","root","رحم"],["Korku","root","خوف"],["Sevgi","root","حبب"],["Affetmek","root","عفو"],["Bağışlamak","root","غفر"],["Yardım","root","عون"],["Yoksulluk","root","فقر"],["Barış","root","سلم"],["Hakkaniyet","root","قسط"],["Söz","root","قول"],["İyilik","root","حسن"],["Kötülük","root","سوأ"],["Fitne","root","فتن"],["İnsan","lemma","إِنسان"],["Su","lemma","ماء"],["Bilgi","root","علم"],["Oruç","root","صوم"],["Hac","root","حجج"],["Ahiret (son/sonraki)","lemma","آخِر"],["Dürüstlük","root","صدق"],["Yaratmak","root","خلق"],["Ölçü","root","قدر"],["Emanet","root","أمن"],["Rızık / geçim","root","رزق"]];
+const aliases={"salat":"Namaz / salât","salât":"Namaz / salât","zekat":"Zekât","tövbe":"Tövbe","tevbe":"Tövbe","rükü":"Rükû","rüku":"Rükû","ay":"Ay (takvim)","adam":"Erkek / adam","ahiret":"Ahiret (son/sonraki)","para":"Para / mal","mal":"Para / mal","hakikat":"Hakikat / gerçek","gerçek":"Hakikat / gerçek","merhametli":"Merhamet","kuran":"Kur’an","kur'an":"Kur’an","kur’an":"Kur’an"};
+DICT.push(["Kur’an","lemma","قُرْءان"]);
+function concept(q){const n=normTR(q);return DICT.find(x=>normTR(x[0])===n||normTR(x[0].split(" / ")[0])===n||x[0]===aliases[n])}
+const trWords=s=>Array.from(String(s).normalize("NFC").matchAll(/[\p{L}\p{M}\p{N}]+/gu),m=>({word:normTR(m[0]),start:m.index,end:m.index+m[0].length}));
+function trRanges(text,q){const needle=trWords(q).map(x=>x.word),words=trWords(text),out=[];if(!needle.length)return out;for(let i=0;i+needle.length<=words.length;i++)if(needle.every((x,j)=>x===words[i+j].word))out.push([words[i].start,words[i+needle.length-1].end]);return out}
+
+function approxRanges(text,q){const needle=trWords(q).map(x=>x.word),words=trWords(text);if(!needle.length||!needle.every(term=>words.some(w=>w.word===term||(term.length>=3&&w.word.startsWith(term)))))return[];return words.filter(w=>needle.some(term=>w.word===term||(term.length>=3&&w.word.startsWith(term)))).map(w=>[w.start,w.end])}
 function create(d){
  const T=d.tokens,V=d.verses;
  const idx={root:1,lemma:2,surface:0};const vals={};for(const mode in idx) vals[mode]=new Set(T.map(t=>t[idx[mode]]).filter(Boolean));
  const rootStats=new Map(); const lemmaStats=new Map();
  V.forEach(([s,a,ids],vi)=>{for(const id of ids){const t=T[id]; for(const [k,map] of [[t[1],rootStats],[t[2],lemmaStats]]){if(!k)continue;let v=map.get(k);if(!v)map.set(k,v={n:0,verses:new Set()});v.n++;v.verses.add(vi)}}});
  function resolve(q,mode,exact=false){
-   q=q.trim();const entry=DICT.find(x=>normTR(x[0])===normTR(q)||normTR(x[0].split(" / ")[0])===normTR(q));
-   if(entry){mode=entry[1];q=entry[2];exact=true}
-   if(mode==="phrase")return{mode,q,forms:q.split(/\s+/).filter(Boolean),exact};
-   if(mode==="prayer")return{mode,q,person:q,exact:true};
-   const col=idx[mode]; if(col===undefined||!q)return{mode,q,values:[],exact};
+   q=q.trim();const entry=concept(q);const original=q;
+   if(mode==="meal"||mode==="meal-prefix")return{mode,q,original,exact:true};
+   if(mode==="auto"){
+     if(entry&&vals[entry[1]]?.has(entry[2])){mode=entry[1];q=entry[2];exact=true}
+     else if(/[\p{Script=Arabic}]/u.test(q)){if(q.split(/\s+/).length>1)mode="phrase";else mode=vals.root.has(q)||Array.from(vals.root).some(x=>strip(x)===strip(q))?"root":Array.from(vals.lemma).some(x=>strip(x)===strip(q))?"lemma":"surface"}
+     else return{mode:"meal",q,original,exact:true};
+   }else if(entry&&vals[entry[1]]?.has(entry[2])){mode=entry[1];q=entry[2];exact=true}
+   if(mode==="phrase")return{mode,q,original,forms:q.split(/\s+/).filter(Boolean),exact};
+   if(mode==="prayer")return{mode,q,original,person:q,exact:true};
+   const col=idx[mode]; if(col===undefined||!q)return{mode,q,original,values:[],exact};
    const set=vals[mode], values=exact?(set.has(q)?[q]:[]):Array.from(set).filter(v=>strip(v)===strip(q));
-   return{mode,q,values,exact};
+   return{mode,q,original,values,exact};
  }
  function search(q,mode,opts={}){
    const spec=resolve(q,mode,!!opts.exact);let n=0, results=[], bySurah={};
+   if(spec.mode==="meal"||spec.mode==="meal-prefix"){
+     if(!opts.mealData||opts.mealData.meals.length!==V.length)throw Error("Türkçe meal dizini yüklenmedi.");
+     V.forEach(([s,a,ids],vi)=>{if(opts.surah&&s!==Number(opts.surah))return;const [meal,status]=opts.mealData.meals[vi];const ranges=spec.mode==="meal-prefix"?approxRanges(meal,spec.q):trRanges(meal,spec.q);if(ranges.length){const hits=spec.mode==="meal-prefix"&&trWords(spec.q).length>1?1:ranges.length;n+=hits;bySurah[s]=(bySurah[s]||0)+hits;results.push({s,a,vi,ids,spans:[],meal,status,ranges,hits})}});
+     return {spec,n,results,bySurah};
+   }
    const wanted=new Set(spec.values||[]), form=spec.forms||[];
    for(let vi=0;vi<V.length;vi++){
     const [s,a,ids]=V[vi]; if(opts.surah&&s!==Number(opts.surah))continue;
@@ -54,7 +72,8 @@ function create(d){
    }
    return Array.from(map.values()).filter(x=>x.n>=min&&x.refs.size>=2).sort((a,b)=>b.n-a.n||b.refs.size-a.refs.size||a.phrase.localeCompare(b.phrase));
  }
- return {d,T,V,vals,search,related,compare,equalPairs,repeatedPhrases,rootStats,lemmaStats};
+ function candidateRoots(query,mealData){return (mealData?.glosses||[]).flatMap(([root,glosses])=>{const matches=glosses.filter(([g,n])=>trRanges(g,query).length);return matches.length?[{root,gloss:matches[0][0],n:matches.reduce((t,v)=>t+v[1],0)}]:[]}).sort((a,b)=>b.n-a.n).slice(0,10)}
+ return {d,T,V,vals,search,resolve,related,compare,equalPairs,repeatedPhrases,rootStats,lemmaStats,candidateRoots};
 }
 g.Kesif={create,strip,DICT};
 if(typeof module!=="undefined")module.exports=g.Kesif;

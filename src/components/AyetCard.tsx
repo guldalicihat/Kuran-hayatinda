@@ -21,23 +21,25 @@ export default function AyetCard({ sure, ayet, meal, hasContent }: { sure: numbe
   })
   const withDividers = parts.flatMap((p, i) => (i < parts.length - 1 ? [p, <div key={`d${i}`} className="divider" />] : [p]))
   return (
-    <Link to={`/sure/${sure}/${ayet.n}`} id={`a${ayet.n}`} className="relative block card pl-4 pr-10 py-4 border-b hairline tap">
+    <article id={`a${ayet.n}`} className="kh-verse-card">
       <button
         onClick={e => { e.preventDefault(); e.stopPropagation(); toggle(key) }}
         aria-label={fav ? 'Favorilerden kaldır' : 'Favorilere ekle'}
-        className="absolute top-3 right-3 p-1 tap rounded-full"
+        className="absolute z-10 top-3 right-3 p-2 tap rounded-full"
         style={{ background: 'var(--bg)' }}
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill={fav ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" className={fav ? 'accent' : 'muted'}>
           <path d="M12 20.5s-7.5-4.6-10-9.3C.5 8 2 4.5 5.5 4c2-.3 3.7.6 5 2.2C11.8 4.6 13.5 3.7 15.5 4c3.5.5 5 4 3.5 7.2-2.5 4.7-10 9.3-10 9.3z" strokeLinejoin="round" />
         </svg>
       </button>
+      <Link to={`/sure/${sure}/${ayet.n}`} className="block pl-4 pr-12 py-4 tap" aria-label={`${sure}. sure ${ayet.n}. ayet`}>
       {withDividers}
       {hasContent && (
         <div className="mt-3 flex flex-wrap gap-1.5 items-center">
-          <span className="text-[11px] px-2 py-0.5 rounded-full accent" style={{ background: 'var(--accent-soft)' }}>Açıklama var</span>
+          <span className="text-[11px] px-2 py-0.5 rounded-full accent" style={{ background: 'var(--accent-soft)' }}>Meal ve açıklamayı oku ›</span>
         </div>
       )}
-    </Link>
+      </Link>
+    </article>
   )
 }

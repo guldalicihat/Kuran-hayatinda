@@ -24,10 +24,10 @@ export default function FavoritesPage() {
   const name = (s: number) => chapters.find(c => c.n === s)?.ad ?? s
   return (
     <div className="safe-bottom">
-      <Header title="Favorilerim" right={<span />} />
+      <Header title="Favorilerim" />
       <p className="px-4 py-3 text-sm muted">Favorilerine eklediğin ayetler burada toplanır. Veriler yalnız bu cihazda saklanır.</p>
-      {items.length === 0 && <p className="p-6 text-center muted">Henüz favori ayetin yok. Bir ayeti açıp kalp ikonuna dokunarak ekleyebilirsin.</p>}
-      <ul className="card">
+      {items.length === 0 && <div className="kh-card mx-3 p-6 text-center"><div className="text-[30px] accent mb-2">♡</div><h2 className="font-semibold text-lg">Henüz favori ayetin yok</h2><p className="muted text-sm mt-2">Bir ayetin kalp ikonuna dokunarak onu burada saklayabilirsin.</p><Link to="/" className="block accent font-semibold mt-4 tap">Sureleri keşfet</Link></div>}
+      <ul className="kh-list">
         {items.map(({ key, s, a }) => (
           <li key={key} className="border-b hairline flex items-center">
             <Link to={`/sure/${s}/${a}`} className="flex-1 px-4 py-3 tap min-w-0">

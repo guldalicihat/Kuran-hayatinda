@@ -18,8 +18,8 @@ export default function App() {
           boşluğuna güvenmek yerine). */}
       <div className="min-h-screen flex">
         <div className="hidden xl:block shrink-0" style={{ width: AD_BANNER_WIDTH }} />
-        <div className="flex-1 flex justify-center">
-          <div className="w-full max-w-[560px] md:max-w-[700px] lg:max-w-[860px] relative">
+        <div className="flex-1 min-w-0 flex justify-center">
+          <div className="w-full min-w-0 max-w-[560px] md:max-w-[700px] lg:max-w-[860px] relative">
             <Routes>
               <Route path="/" element={<SurahList />} />
               <Route path="/sure/:n" element={<SurahPage />} />

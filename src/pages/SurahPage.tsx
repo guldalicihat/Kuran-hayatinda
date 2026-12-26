@@ -101,9 +101,9 @@ export default function SurahPage() {
   return (
     <div className="safe-bottom" onClickCapture={onClickCapture}>
       <Header title={ch?.ad ?? '…'} back={loc.key !== 'default' ? '' : '/'} backLabel={loc.key !== 'default' ? 'Geri' : 'Sureler'} />
-      <FilterInput value={q} onChange={setQ} />
+      <FilterInput value={q} onChange={setQ} placeholder="Ayet numarası veya Türkçe kelime" />
       {ch && (
-        <p className="px-4 pb-2 text-xs muted">{ch.tip === 'mekki' ? 'Mekki' : 'Medeni'} · İniş sırası {ch.nuzul} · {ch.ayet} ayet · <span className="arabic inline text-[1.1em]" style={{ direction: 'rtl' }}>{ch.ar}</span></p>
+        <p className="kh-card mx-3 px-4 py-3 mb-2 text-sm muted">{ch.tip === 'mekki' ? 'Mekki' : 'Medeni'} · İniş sırası {ch.nuzul} · {ch.ayet} ayet · <span className="arabic inline text-[1.1em]" style={{ direction: 'rtl' }}>{ch.ar}</span></p>
       )}
       {n !== 1 && n !== 9 && (
         <p className="arabic text-center px-4 pb-2 !text-[1.1em]" style={{ fontSize: 'calc(var(--size-arabic) * 0.95)' }}>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>

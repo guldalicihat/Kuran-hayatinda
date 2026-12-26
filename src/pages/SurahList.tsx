@@ -57,8 +57,14 @@ export default function SurahList() {
   const lastCh = last ? chapters.find(c => c.n === last.s) : undefined
   return (
     <div className="safe-bottom" onClickCapture={onClickCapture}>
-      <Header title="Sureler" right={<Link to="/ayarlar" className="accent text-[17px] tap px-1">Aa</Link>} />
-      <FilterInput value={q} onChange={setQ} placeholder="Sure ara" />
+      <Header title="Kur’an Hayatımda" right={<Link to="/ayarlar" className="accent text-[17px] tap px-1" aria-label="Yazı ayarları">Aa</Link>} />
+      {!q && <section className="kh-hero mx-3 mt-3 mb-2 p-4" aria-label="Kur’an Hayatımda giriş">
+        <div className="hero-kicker">KUR’AN’I OKU · ANLA · KEŞFET</div><h2 className="text-[27px] font-bold leading-tight mt-1 mb-1">Kur’an hayatına dokunsun.</h2>
+        <p className="text-[14px] leading-relaxed" style={{color:'#e0ede4'}}>114 sure, 6.236 ayet. Kök temelli meal, anlam ve yaşamla bağlantılar.</p>
+        <div className="grid grid-cols-2 gap-2 mt-4"><a href={import.meta.env.BASE_URL+'kesif/'} className="hero-action primary tap" data-testid="home-kesif">Keşif Motoru</a><Link to="/sor" className="hero-action secondary tap">Kur’an’a Sor</Link></div>
+      </section>}
+      <FilterInput value={q} onChange={setQ} placeholder="Sure adı, anlamı veya numarası" />
+      <div className="flex items-center justify-between px-4 pt-2"><h2 className="font-semibold text-[18px]">Sureler</h2><span className="muted text-[13px]">{list.length} sure</span></div>
       <div className="flex justify-center mb-2">
         <Segmented value={s.sort} options={[{ v: 'mushaf', ad: 'Sure No' }, { v: 'nuzul', ad: 'İniş' }]} onChange={sort => set({ sort })} />
       </div>
@@ -72,19 +78,19 @@ export default function SurahList() {
       {sections.map(sec => (
         <section key={sec.ad}>
           {sec.ad && <h2 className="sticky top-12 z-10 bg-bar px-4 py-1 text-[15px] font-medium border-y hairline">{sec.ad}</h2>}
-          <ul className="card">
+          <ul className="kh-list">
             {sec.items.map(c => (
-              <li key={c.n}>
-                <Link to={`/sure/${c.n}`} className="flex items-center gap-3 pl-4 pr-3 tap">
-                  <span className="w-[72px] shrink-0 text-right text-[18px] tabular-nums py-3">
+              <li key={c.n} className="border-b last:border-b-0 hairline">
+                <Link to={`/sure/${c.n}`} className="kh-sure-row tap">
+                  <span className="kh-number shrink-0 text-[17px]">
                     {s.sort === 'nuzul' ? <>{c.nuzul} <span className="muted text-[15px]">({c.n})</span></> : c.n}
                   </span>
-                  <span className="flex-1 min-w-0 border-b hairline py-2.5 flex items-center">
+                  <span className="flex-1 min-w-0 flex items-center">
                     <span className="flex-1 min-w-0">
-                      <span className="block text-[18px] truncate">{c.ad}</span>
+                      <span className="block text-[17px] font-semibold truncate">{c.ad}</span>
                       <span className="block muted text-[14px] truncate">{c.anlam}</span>
                     </span>
-                    <span className="muted text-[15px] tabular-nums">({c.ayet})</span>
+                    <span className="muted text-[13px] tabular-nums whitespace-nowrap">{c.ayet} ayet</span>
                     <span className="muted ml-2">›</span>
                   </span>
                 </Link>
@@ -93,7 +99,7 @@ export default function SurahList() {
           </ul>
         </section>
       ))}
-      {chapters.length === 0 && <p className="p-6 text-center muted">Yükleniyor…</p>}
+      {chapters.length === 0 && <p className="p-6 text-center muted">Yükleniyor…</p>}{chapters.length > 0 && list.length === 0 && <div className="kh-card mx-3 p-5 text-center"><p className="font-semibold">Sure bulunamadı</p><p className="muted text-sm">Sure adı veya numarasıyla tekrar deneyin.</p><button className="accent mt-3 tap" onClick={() => setQ('')}>Aramayı temizle</button></div>}
     </div>
   )
 }

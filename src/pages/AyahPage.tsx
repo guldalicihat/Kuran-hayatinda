@@ -26,7 +26,7 @@ function writeScrollY(path: string, y: number) {
 
 function Section({ no, title, children }: { no?: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="card border-b hairline px-4 py-4">
+    <section className="kh-detail-section">
       <h2 className="font-semibold text-[17px] mb-2">{no && <span className="accent mr-1.5">{no}</span>}{title}</h2>
       <div className="space-y-2 leading-relaxed">{children}</div>
     </section>
@@ -35,7 +35,7 @@ function Section({ no, title, children }: { no?: string; title: string; children
 
 function FavShareRow({ fav, onToggle, onShare, copied }: { fav: boolean; onToggle: () => void; onShare: () => void; copied: boolean }) {
   return (
-    <div className="card border-b hairline px-4 py-2 flex items-center gap-2">
+    <div className="mx-3 mb-3 flex items-center gap-2">
       <button onClick={onToggle} className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl border hairline tap ${fav ? 'bg-accent text-white border-transparent' : ''}`}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill={fav ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8">
           <path d="M12 20.5s-7.5-4.6-10-9.3C.5 8 2 4.5 5.5 4c2-.3 3.7.6 5 2.2C11.8 4.6 13.5 3.7 15.5 4c3.5.5 5 4 3.5 7.2-2.5 4.7-10 9.3-10 9.3z" strokeLinejoin="round" />
@@ -139,7 +139,7 @@ export default function AyahPage() {
       <Header title={ch ? `${ch.ad} ${a}` : '…'} back={canGoBack ? '' : `/sure/${n}`} backState={canGoBack ? undefined : { a }} backLabel={canGoBack ? 'Geri' : (ch?.ad ?? 'Sure')} />
       {ayah && (
         <>
-          <section className="card border-b hairline px-4 py-4">
+          <section className="kh-detail-section">
             <p className="arabic">{ayah.ar}</p>
             <div className="divider" />
             <p className="okunus">{ayah.okunus}</p>
@@ -151,6 +151,7 @@ export default function AyahPage() {
       {content && (
         <>
           <Section no="1." title={`Ayetin meali — ${ch?.ad ?? ''} ${a}`}>
+            <span className="kh-status">{content.durum === 'incelendi' ? 'İncelendi' : 'Yapay zekâ destekli taslak'}</span>
             <p className="text-[1.05em]">“{content.meal}”</p>
             {content.mealNotu && <p className="muted text-[0.95em]">{content.mealNotu}</p>}
           </Section>
@@ -207,7 +208,7 @@ export default function AyahPage() {
       )}
       {content === null && ayah && (
         <>
-          <section className="card border-b hairline px-4 py-4">
+          <section className="kh-detail-section">
             <p className="muted">Bu ayetin kök temelli meali ve açıklaması henüz hazırlanmadı. Aşağıda Quranic Arabic Corpus verisinden gelen kelime kökleri görüntüleniyor.</p>
           </section>
           <Section title="Kelime kökleri (ham veri)">

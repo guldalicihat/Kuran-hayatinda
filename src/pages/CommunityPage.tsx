@@ -20,7 +20,7 @@ export default function CommunityPage() {
         <p className="text-[15px] muted max-w-[360px] leading-snug mb-5">Telegram kanalımızda her sabah bir ayet, yardımlaşma ve hafta sonu buluşmaları. Kayıt yok, herkese açık.</p>
         <Dis href={BAGLANTILAR.telegramKanal} testid="kanala-katil"
           className="flex items-center justify-center gap-2 w-full max-w-[460px] rounded-2xl py-4 text-[17px] font-semibold tap"
-          style={{ background: 'var(--accent)', color: '#fff', boxShadow: '0 6px 18px rgba(154,91,11,.28)' }}>
+          style={{ background: 'var(--accent)', color: 'var(--on-accent)', boxShadow: '0 6px 18px rgba(33,104,79,.22)' }}>
           ✈️ Topluluğumuza katıl
         </Dis>
         <p className="text-[12px] muted mt-2">t.me/kuranhayatimda</p>

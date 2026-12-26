@@ -102,7 +102,7 @@ export default function AskPage() {
     <label className="flex items-center gap-3 rounded-2xl px-4 card border hairline tap w-full"
       style={{ boxShadow: empty ? '0 6px 24px rgba(0,0,0,.08)' : '0 1px 4px rgba(0,0,0,.05)', paddingTop: empty ? 15 : 11, paddingBottom: empty ? 15 : 11 }}>
       <ChatIcon size={empty ? 22 : 18} className="accent shrink-0" />
-      <input ref={inputRef} value={q} onChange={e => setQuery(e.target.value)} placeholder="Ne yaşıyorsun? Yaz ya da bir kelime ara…"
+      <input ref={inputRef} value={q} onChange={e => setQuery(e.target.value)} placeholder="Türkçe soru veya kelime yaz…"
         enterKeyHint="search" autoComplete="off" autoCorrect="off" autoCapitalize="sentences"
         onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur() } }}
         className="flex-1 bg-transparent outline-none min-w-0" style={{ fontSize: empty ? 17 : 16 }} />
@@ -112,15 +112,15 @@ export default function AskPage() {
 
   return (
     <div className="safe-bottom" onClickCapture={onClickCapture}>
-      <Header title="Sor" />
-      <div className={empty ? 'px-5 flex flex-col items-center' : 'px-4 pt-3 pb-1'} style={empty ? { paddingTop: '7vh' } : undefined}>
+      <Header title="Kur’an’a Sor" />
+      <div className={empty ? 'px-5 flex flex-col items-center' : 'px-4 pt-3 pb-1'} style={empty ? { paddingTop: '24px' } : undefined}>
         {empty && (
           <div className="w-16 h-16 rounded-[22px] flex items-center justify-center mb-4" style={{ background: 'var(--accent-soft)' }}>
             <ChatIcon size={30} className="accent" />
           </div>
         )}
-        {empty && <h1 className="text-[24px] font-semibold tracking-tight mb-1.5">Ne yaşıyorsun?</h1>}
-        {empty && <p className="text-[15px] muted mb-6 text-center max-w-[340px] leading-snug">Durumunu kendi cümlenle yaz ya da bir kelime ara; ilgili ayetleri meal ve günlük hayat açıklamalarıyla bulalım. Sure:ayet (örn. 8:65) doğrudan gider.</p>}
+        {empty && <h1 className="text-[24px] font-semibold tracking-tight mb-1.5">Kur’an’da ne arıyorsun?</h1>}
+        {empty && <p className="text-[15px] muted mb-6 text-center max-w-[340px] leading-snug">Bir konuyu merak mı ediyorsun? Türkçe yaz; ilgili ayetleri ve günlük hayat açıklamalarını bulalım. Sure:ayet (8:65) ile doğrudan ayete git.</p>}
         <div className={empty ? 'w-full max-w-[440px]' : undefined}>{kutu}</div>
         {empty && (
           <a href={import.meta.env.BASE_URL + 'kesif/'} data-testid="kesif-motoru" className="mt-4 w-full max-w-[460px] rounded-2xl px-4 py-3.5 flex items-center gap-3 tap" style={{ background: 'var(--accent-soft)' }}>

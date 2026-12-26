@@ -9,28 +9,32 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  --bg: #f2f2f7;
-  --bar: #f7f7f7;
+  --bg: #f4f7f3;
+  --bar: #fbfcfa;
   --card: #ffffff;
-  --text: #111111;
-  --muted: #6e6e73;
-  --line: #d9d9de;
-  --accent: #9a5b0b; /* bronz altın: beyaz üzerinde 5,4:1 kontrast (eski #f39c12 2,2:1 idi); koyu mod ve ikonlar #f5a623 kalır */
-  --accent-soft: #fff4e0;
+  --text: #17362d;
+  --muted: #556a62;
+  --line: #d9e5db;
+  --accent: #21684f;
+  --on-accent: #fff;
+  --gold: #b59450;
+  --accent-soft: #e9f3e9;
   --font-latin: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-arabic: "Amiri", "Scheherazade New", "Noto Naskh Arabic", serif;
   --size-latin: 16px;
   --size-arabic: 26px;
 }
 :root[data-theme="dark"] {
-  --bg: #000000;
-  --bar: #1c1c1e;
-  --card: #1c1c1e;
-  --text: #f2f2f7;
-  --muted: #98989f;
-  --line: #3a3a3c;
-  --accent: #f5a623;
-  --accent-soft: #2a2114;
+  --bg: #101d18;
+  --bar: #1a2a22;
+  --card: #1c3027;
+  --text: #f0f6f1;
+  --muted: #a5bcb0;
+  --line: #344d40;
+  --accent: #94d4b5;
+  --on-accent: #112c20;
+  --gold: #c9b278;
+  --accent-soft: #263f33;
 }
 html, body { background: var(--bg); color: var(--text); }
 html {
@@ -78,9 +82,32 @@ body {
    güvenli alan dolgusu (safe-area-inset-bottom) dış kutuda tek sefer
    uygulanıyor. Ölçülen doğal yükseklik ~93px (mobil, reklamlı) /
    ~58px (xl, reklamsız); birkaç piksel pay bırakıldı. */
-.safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 96px); }
+.safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 112px); }
 @media (min-width: 1280px) {
-  .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 60px); }
+  .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 76px); }
 }
 .safe-top { padding-top: env(safe-area-inset-top); }
 input[type="range"] { accent-color: var(--accent); }
+
+/* Okuma ve araştırma için ortak görsel dil; mevcut tema ve yazı ayarları korunur. */
+.kh-hero{position:relative;overflow:hidden;border-radius:22px;color:#fff;background:linear-gradient(135deg,#163c30,#256b4f);border:1px solid #2b6e55;box-shadow:0 10px 26px rgba(20,64,44,.12)}
+.kh-hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(222,204,159,.32);border-radius:50%;right:-83px;top:-82px;box-shadow:0 0 0 16px rgba(222,204,159,.06),0 0 0 32px rgba(222,204,159,.045);pointer-events:none}
+.kh-hero .hero-kicker{font-size:12px;color:#d5e8dc;letter-spacing:.04em;font-weight:700}
+.kh-hero .hero-action{display:flex;min-height:44px;align-items:center;justify-content:center;border-radius:12px;font-weight:650;text-align:center;padding:10px 12px;font-size:14px}
+.kh-hero .hero-action.primary{background:#fff;color:#163c30}
+.kh-hero .hero-action.secondary{border:1px solid #a6c4ad;background:#ffffff12;color:#fff}
+.kh-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 12px rgba(20,45,33,.04)}
+.kh-list{margin:0 12px 14px;border-radius:18px;border:1px solid var(--line);overflow:hidden;background:var(--card)}
+.kh-sure-row{min-height:68px;padding:10px 13px;gap:12px;display:flex;align-items:center}
+.kh-sure-row:not(:last-child){border-bottom:1px solid var(--line)}
+.kh-number{min-width:45px;height:45px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);border-radius:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.kh-navitem{min-width:0;min-height:57px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;line-height:1.1;padding:5px 1px;border-radius:12px;text-align:center}
+.kh-navitem.active{color:var(--accent);font-weight:700;background:var(--accent-soft)}
+.kh-verse-card{margin:10px 12px;position:relative;border-radius:16px;background:var(--card);border:1px solid var(--line);scroll-margin-top:62px}
+.kh-verse-card .arabic{padding-right:4px}
+.kh-detail-section{margin:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px}
+.kh-detail-section h2{color:var(--accent)}
+.kh-status{display:inline-flex;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:650;color:var(--accent);background:var(--accent-soft)}
+.bg-accent.text-white{color:var(--on-accent)}
+:where(button,a,input,select):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:360px){.kh-navitem{font-size:10px}.kh-hero .hero-action{font-size:13px}}

@@ -21,13 +21,14 @@ export default function TabBar() {
       style={{ paddingBottom: 'env(safe-area-inset-bottom)', transform: 'translateZ(0)' }}
     >
       <MobileAdRow />
-      <div className="mx-auto max-w-[560px] md:max-w-[700px] lg:max-w-[860px] flex justify-around">
-        {tabs.map(t => (
-          <NavLink key={t.to} to={t.to} end={t.to === '/'} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-1.5 px-2 text-[11px] tap ${isActive ? 'accent' : 'muted'}`}>
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{t.icon}</svg>
-            {t.ad}
+      <div className="mx-auto max-w-[560px] md:max-w-[700px] lg:max-w-[860px] grid grid-cols-6 gap-0.5 px-1.5 py-1">
+        {tabs.flatMap((t,i) => {
+          const item = <NavLink key={t.to} to={t.to} end={t.to === '/'} aria-label={t.ad} className={({ isActive }) => `kh-navitem tap ${isActive ? 'active' : 'muted'}`}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{t.icon}</svg>
+            {t.ad === 'Favorilerim' ? 'Favoriler' : t.ad}
           </NavLink>
-        ))}
+          return i===1 ? [item,<a key="kesif" href={import.meta.env.BASE_URL+'kesif/'} className="kh-navitem muted tap" aria-label="Keşif Motoru" data-testid="nav-kesif"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M8 10.5h5M10.5 8v5"/></svg>Keşif</a>] : [item]
+        })}
       </div>
     </nav>
   )

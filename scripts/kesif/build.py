@@ -23,6 +23,18 @@ for (s,a),words in sorted(verses.items()):
 assert len(rows)==6236 and len({x[0] for x in rows})==114 and sum(len(x[2]) for x in rows)==77429
 meta=json.loads((ROOT/'data'/'surah_meta.json').read_text())
 data={'tokens':table,'verses':rows,'names':{x[0]:x[1] for x in meta},'sha256':hashlib.sha256(raw).hexdigest(),'wordCount':77429,'segments':len(raw.splitlines())}
+# Existing project translations are kept separate from Arabic counts.
+meals=[];glosses=collections.defaultdict(collections.Counter)
+for s,a,_ in rows:
+    item=json.loads((ROOT/'content'/str(s)/f'{a}.json').read_text(encoding='utf-8'))
+    assert item['sure']==s and item['ayet']==a and isinstance(item['meal'],str)
+    meals.append([item['meal'],item['durum']])
+    for word in item.get('kokler',[]):
+        root=word.get('kok','');gloss=word.get('kokAnlam','')
+        if root in rootcounts and root and gloss:glosses[root][gloss]+=1
+mealdata={'meals':meals,'glosses':[[k,v.most_common(18)] for k,v in sorted(glosses.items())]}
+(ROOT/'public'/'data').mkdir(parents=True,exist_ok=True)
+(ROOT/'public'/'data'/'kesif-meal.json').write_text(json.dumps(mealdata,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 html=(P/'template.html').read_text(encoding='utf-8').replace('__DATA__',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('__ENGINE__',(P/'engine.cjs').read_text(encoding='utf-8'))
 (OUT/'index.html').write_text(html,encoding='utf-8')
 (OUT/'GPL-3.0.txt').write_bytes((P/'GPL-3.0.txt').read_bytes())

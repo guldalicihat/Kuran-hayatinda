@@ -5,7 +5,7 @@ import { BAGLANTILAR } from '../lib/baglantilar'
 
 const LAYER_AD: Record<Layer, string> = { okunus: 'Okunuş', meal: 'Meal', ar: 'Arapça' }
 
-function Row({ children }: { children: React.ReactNode }) { return <div className="card border-b hairline px-4 py-3">{children}</div> }
+function Row({ children }: { children: React.ReactNode }) { return <div className="kh-card mx-3 mt-2 px-4 py-3">{children}</div> }
 function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
   return (
     <button onClick={() => onChange(!on)} role="switch" aria-checked={on} className="w-[51px] h-[31px] rounded-full relative transition-colors tap" style={{ background: on ? 'var(--accent)' : 'var(--line)' }}>
@@ -28,20 +28,20 @@ export default function SettingsPage() {
       <Row><div className="flex items-center justify-between"><span>Meal İsmini Göster</span><Toggle on={s.showMealName} onChange={v => set({ showMealName: v })} /></div></Row>
       <Row>
         <div className="flex items-center gap-3"><span className="w-20">Boyut</span>
-          <input type="range" min={13} max={24} value={s.fontSize} onChange={e => set({ fontSize: Number(e.target.value) })} className="flex-1" />
+          <input type="range" aria-label="Türkçe yazı boyutu" min={13} max={24} value={s.fontSize} onChange={e => set({ fontSize: Number(e.target.value) })} className="min-w-0 flex-1" />
           <span className="w-8 text-right tabular-nums">{s.fontSize}</span></div>
       </Row>
-      <div className="card border-b hairline flex overflow-x-auto">
+      <div className="kh-card mx-3 mt-2 flex min-w-0 overflow-x-auto">
         {LATIN_FONTS.map(f => (
           <button key={f.id} onClick={() => set({ latinFont: f.id })} style={{ fontFamily: f.css }} className={`shrink-0 px-5 py-4 border-r hairline text-[17px] tap ${s.latinFont === f.id ? 'accent' : ''}`}>{f.ad}</button>
         ))}
       </div>
       <Row>
         <div className="flex items-center gap-3"><span className="w-20 leading-tight">Arapça Boyut</span>
-          <input type="range" min={18} max={44} value={s.arabicSize} onChange={e => set({ arabicSize: Number(e.target.value) })} className="flex-1" />
+          <input type="range" aria-label="Arapça yazı boyutu" min={18} max={44} value={s.arabicSize} onChange={e => set({ arabicSize: Number(e.target.value) })} className="min-w-0 flex-1" />
           <span className="w-8 text-right tabular-nums">{s.arabicSize}</span></div>
       </Row>
-      <div className="card border-b hairline flex overflow-x-auto">
+      <div className="kh-card mx-3 mt-2 flex min-w-0 overflow-x-auto">
         {ARABIC_FONTS.map(f => (
           <button key={f.id} onClick={() => set({ arabicFont: f.id })} className={`shrink-0 px-5 py-3 border-r hairline text-center tap ${s.arabicFont === f.id ? 'accent' : ''}`}>
             <span className="block text-[15px]">{f.ad}</span><span className="block text-[26px] leading-tight" style={{ fontFamily: f.css }}>القرآن</span>
