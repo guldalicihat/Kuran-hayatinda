@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');const fs=require('node:fs'),path=require('node:path');const html=fs.readFileSync(path.join(__dirname,'../../public/kesif/index.html'),'utf8');const d=JSON.parse(html.match(/<script id="dataset" type="application\/json">([\s\S]*?)<\/script>/)[1]);const K=require('./engine.cjs'),e=K.create(d);
+assert.equal(d.verses.length,6236);assert.equal(d.wordCount,d.verses.reduce((n,x)=>n+x[2].length,0));assert.equal(Object.keys(d.names).length,114);
+for(const [person,n] of [['2MS',5],['2MP',12],['2FP',1],['all',18]])assert.equal(e.search(person,'prayer').n,n);
+assert.deepEqual(e.search('2MS','prayer').results.map(x=>x.s+':'+x.a),['11:114','17:78','20:14','29:45','31:17']);
+assert.equal(e.search('صبر','root',{exact:true}).n,103);
+assert.equal(e.search('رحم','root',{exact:true}).n,339);
+assert.equal(e.search('مَلَك','lemma',{exact:true}).n,88);assert.equal(e.search('شَيْطان','lemma',{exact:true}).n,88);
+assert.equal(e.search('يَوْم','lemma',{exact:true}).n,475);assert.equal(e.search('شَهْر','lemma',{exact:true}).n,21);
+assert.equal(e.search('صَلاة','lemma',{exact:true}).n,83);assert.equal(e.search('Namaz','root').n,83);
+assert.equal(e.search('dönüşsüzgeçersiz','root').n,0);assert.equal(e.search('2MS','prayer',{surah:11}).n,1);
+assert.equal(e.search('2MS','prayer',{surah:1}).n,0);assert(e.related(e.search('صبر','root')).length>0);
+assert.equal(e.compare(e.search('مَلَك','lemma',{exact:true}),e.search('شَيْطان','lemma',{exact:true})).difference,0);
+assert(e.equalPairs('lemma').some(v=>v.n===88&&v.values.includes('مَلَك')&&v.values.includes('شَيْطان')));
+assert.equal(e.search('ٱلصَّلَوٰةَ','surface',{exact:true}).n,e.search('ٱلصَّلَوٰةَ','phrase',{exact:true}).n);
+assert(e.search('أَقِمِ ٱلصَّلَوٰةَ','phrase',{exact:false}).n>0);
+console.log('21 assertions passed; equal lemma groups >=20:',e.equalPairs('lemma').length,'pairs:',e.equalPairs('lemma').reduce((n,v)=>n+v.pairs,0));
+console.log('Shared angel/devil verses:',e.compare(e.search('مَلَك','lemma',{exact:true}),e.search('شَيْطان','lemma',{exact:true})).shared.map(v=>v.s+':'+v.a));
+console.log('Sabır related:',e.related(e.search('صبر','root')).slice(0,5));

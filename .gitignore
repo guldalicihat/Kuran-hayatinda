@@ -12,3 +12,6 @@ public/data/
 public/content/
 tsconfig.tsbuildinfo
 data/rejected_*.json
+
+# Üretilen Keşif Motoru (prebuild ve predev)
+public/kesif/

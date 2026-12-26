@@ -123,6 +123,13 @@ export default function AskPage() {
         {empty && <p className="text-[15px] muted mb-6 text-center max-w-[340px] leading-snug">Durumunu kendi cümlenle yaz ya da bir kelime ara; ilgili ayetleri meal ve günlük hayat açıklamalarıyla bulalım. Sure:ayet (örn. 8:65) doğrudan gider.</p>}
         <div className={empty ? 'w-full max-w-[440px]' : undefined}>{kutu}</div>
         {empty && (
+          <a href={import.meta.env.BASE_URL + 'kesif/'} data-testid="kesif-motoru" className="mt-4 w-full max-w-[460px] rounded-2xl px-4 py-3.5 flex items-center gap-3 tap" style={{ background: 'var(--accent-soft)' }}>
+            <span className="text-[26px]" aria-hidden>📖</span>
+            <span className="flex-1 min-w-0"><span className="block font-semibold text-[15px]">Keşif Motoru</span><span className="block text-[13px] muted leading-snug">Kur’an’ın tamamında kelime, kök, ifade ve sayı bağlantılarını araştır.</span></span>
+            <span className="accent text-[20px]" aria-hidden>›</span>
+          </a>
+        )}
+        {empty && (
           <div className="mt-6 w-full max-w-[460px]">
             <p className="text-[12px] muted uppercase tracking-wide mb-2 px-1">Örnek sorular</p>
             <div className="flex flex-wrap gap-2">
