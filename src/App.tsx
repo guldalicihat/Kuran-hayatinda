@@ -8,8 +8,10 @@ import CommunityPage from './pages/CommunityPage'
 import AskPage from './pages/AskPage'
 import FavoritesPage from './pages/FavoritesPage'
 import SettingsPage from './pages/SettingsPage'
+import { useSwipeBack } from './lib/swipeBack'
 
 export default function App() {
+  useSwipeBack()
   return (
     <>
       <AdRail />

@@ -72,8 +72,39 @@ function create(d){
    }
    return Array.from(map.values()).filter(x=>x.n>=min&&x.refs.size>=2).sort((a,b)=>b.n-a.n||b.refs.size-a.refs.size||a.phrase.localeCompare(b.phrase));
  }
+ // Compare exactly the same unit, normalization and selected surah.
+ function sameFrequency(result,{surah,mealData}={}){
+   const spec=result.spec,mode=spec.mode, target=result.n;
+   if(!Number.isInteger(target)||target<1||!['root','lemma','surface','phrase','meal'].includes(mode))return {supported:false,items:[]};
+   const data=mealData||result.mealData, groups=new Map();
+   const add=(key,value)=>{if(!key)return;let g=groups.get(key);if(!g)groups.set(key,g={key,value,n:0,variants:new Set()});g.n++;g.variants.add(value)};
+   const norm=spec.exact?v=>v:strip, queryKey=mode==='meal'?trWords(spec.q).map(x=>x.word).join(' '):mode==='phrase'?spec.forms.map(norm).join(' '):norm(spec.q);
+   if(mode==='meal'){
+     if(!data||data.meals.length!==V.length)return{supported:false,items:[]};
+     const length=trWords(spec.q).length;if(!length||length>20)return {supported:false,items:[]};
+     V.forEach(([s],vi)=>{if(surah&&s!==Number(surah))return;const w=trWords(data.meals[vi][0]);for(let i=0;i<=w.length-length;i++){const key=w.slice(i,i+length).map(x=>x.word).join(' ');add(key,key)}});
+   }else if(mode==='phrase'){
+     const length=spec.forms.length;if(!length||length>20)return {supported:false,items:[]};
+     for(const [s,a,ids] of V){if(surah&&s!==Number(surah))continue;for(let i=0;i<=ids.length-length;i++){const values=ids.slice(i,i+length).map(j=>T[j][0]);add(values.map(norm).join(' '),values.join(' '))}}
+   }else{
+     const col=idx[mode];
+     for(const [s,a,ids] of V){if(surah&&s!==Number(surah))continue;for(const id of ids){let value=T[id][col];if(value)add(norm(value),value)}}
+   }
+   const items=Array.from(groups.values()).filter(g=>g.key!==queryKey&&g.n===target).map(g=>({value:g.value,key:g.key,n:g.n,variants:[...g.variants]})).sort((a,b)=>a.key.localeCompare(b.key));
+   return{supported:true,items};
+ }
+ const lemmaGloss = {'آيَة':'Ayet, işaret','عَلِمَ':'Bilmek','آتَى':'Vermek','رَأَى':'Görmek','سَبِيل':'Yol','كَذَّبَ':'Yalanlamak','أَمْر':'İş, emir','اتَّقَى':'Sakınmak, korunmak','فَعَلَ':'Yapmak','مَثَل':'Örnek, misal','اتَّبَعَ':'Uymak, takip etmek','هَدَى':'Yol göstermek','سَأَلَ':'Sormak, istemek','وَجَدَ':'Bulmak','أَجْر':'Karşılık, ecir','عِلْم':'Bilgi','أَكَلَ':'Yemek','قَوْل':'Söz','دِين':'Din, hesap','غَفَرَ':'Bağışlamak','مَاء':'Su','ماء':'Su','أَخَذَ':'Almak','أَهْل':'Aile, halk','عَالَم':'Âlem','عالَم':'Âlem','قَوْم':'Topluluk, kavim','سَمِعَ':'İşitmek','بَعَثَ':'Göndermek, diriltmek','جَزَى':'Karşılık vermek','حَياة':'Hayat','مَوْت':'Ölüm'};
+ function glossFor(mode,value,mealData){
+   if(mode==='meal')return{label:value,kind:'Türkçe meal'};
+   if(mode==='lemma'&&lemmaGloss[value])return{label:lemmaGloss[value],kind:'Türkçe sözlük karşılıkları'};
+   const known=DICT.find(x=>x[1]===mode&&x[2]===value);
+   if(known)return{label:known[0],kind:'Tanımlı Türkçe kavram'};
+   if(mode==='root'){let match=mealData?.glosses?.find(x=>x[0]===value);return match?.[1]?.[0]?.[0]?{label:match[1][0][0],kind:'Kök açıklaması örneği'}:null}
+   if(mode==='lemma'||mode==='surface'){let match=mealData?.unitGlosses?.[mode]?.[value];return match?{label:match,kind:'Mevcut ayet açıklamasındaki karşılık örneği'}:null}
+   return null;
+ }
  function candidateRoots(query,mealData){return (mealData?.glosses||[]).flatMap(([root,glosses])=>{const matches=glosses.filter(([g,n])=>trRanges(g,query).length);return matches.length?[{root,gloss:matches[0][0],n:matches.reduce((t,v)=>t+v[1],0)}]:[]}).sort((a,b)=>b.n-a.n).slice(0,10)}
- return {d,T,V,vals,search,resolve,related,compare,equalPairs,repeatedPhrases,rootStats,lemmaStats,candidateRoots};
+ return {d,T,V,vals,search,resolve,related,compare,equalPairs,repeatedPhrases,sameFrequency,glossFor,rootStats,lemmaStats,candidateRoots};
 }
 g.Kesif={create,strip,DICT};
 if(typeof module!=="undefined")module.exports=g.Kesif;

@@ -1,4 +1,4 @@
-import collections,json,re,hashlib,pathlib
+import collections,json,re,hashlib,pathlib,unicodedata
 P=pathlib.Path(__file__).resolve().parent
 ROOT=P.parent.parent
 OUT=ROOT/'public'/'kesif'
@@ -25,14 +25,27 @@ meta=json.loads((ROOT/'data'/'surah_meta.json').read_text())
 data={'tokens':table,'verses':rows,'names':{x[0]:x[1] for x in meta},'sha256':hashlib.sha256(raw).hexdigest(),'wordCount':77429,'segments':len(raw.splitlines())}
 # Existing project translations are kept separate from Arabic counts.
 meals=[];glosses=collections.defaultdict(collections.Counter)
-for s,a,_ in rows:
+unit_glosses={k:collections.defaultdict(collections.Counter) for k in ('lemma','surface')}
+def ar_key(value):
+    return re.sub(r'[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]','',unicodedata.normalize('NFC',value)).replace('ٱ','ا')
+for s,a,ids in rows:
     item=json.loads((ROOT/'content'/str(s)/f'{a}.json').read_text(encoding='utf-8'))
     assert item['sure']==s and item['ayet']==a and isinstance(item['meal'],str)
     meals.append([item['meal'],item['durum']])
+    aligned=collections.defaultdict(list)
+    for id in ids:
+        ar,root,lemma,*_=table[id]
+        aligned[ar_key(ar)].append((ar,root,lemma))
     for word in item.get('kokler',[]):
         root=word.get('kok','');gloss=word.get('kokAnlam','')
         if root in rootcounts and root and gloss:glosses[root][gloss]+=1
-mealdata={'meals':meals,'glosses':[[k,v.most_common(18)] for k,v in sorted(glosses.items())]}
+        counterpart=word.get('karsilik','').strip()
+        if counterpart:
+            matches=[v for v in aligned[ar_key(word.get('kelime',''))] if (v[1] or '—')==root]
+            lemmas={v[2] for v in matches if v[2]};surfaces={v[0] for v in matches}
+            if len(lemmas)==1:unit_glosses['lemma'][next(iter(lemmas))][counterpart]+=1
+            if len(surfaces)==1:unit_glosses['surface'][next(iter(surfaces))][counterpart]+=1
+mealdata={'meals':meals,'glosses':[[k,v.most_common(18)] for k,v in sorted(glosses.items())],'unitGlosses':{k:{w:c.most_common(1)[0][0] for w,c in sorted(items.items()) if c} for k,items in unit_glosses.items()}}
 (ROOT/'public'/'data').mkdir(parents=True,exist_ok=True)
 (ROOT/'public'/'data'/'kesif-meal.json').write_text(json.dumps(mealdata,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 html=(P/'template.html').read_text(encoding='utf-8').replace('__DATA__',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('__ENGINE__',(P/'engine.cjs').read_text(encoding='utf-8'))

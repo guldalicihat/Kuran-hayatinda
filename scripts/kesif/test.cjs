@@ -31,3 +31,13 @@ assert(e.search('gemi','meal-prefix',{mealData:meals}).n>=e.search('gemi','meal'
 assert.equal(e.search('borç','auto',{mealData:meals}).spec.mode,'meal');
 assert(e.candidateRoots('ticaret',meals).some(x=>x.root==='تجر'));
 console.log('10 Türkçe arama ve kök öneri testleri geçti.');
+
+const same=e.sameFrequency(e.search('Melek','auto'),{});assert.deepEqual(same.items.map(x=>x.value).sort(),['شَيْطان','فَعَلَ','مَثَل'].sort());
+assert.equal(e.sameFrequency(e.search('İnfak','auto')).items.length,0);
+const trade=e.search('Ticaret','auto'),tradeSame=e.sameFrequency(trade);assert.equal(tradeSame.items.length,35);for(const p of tradeSame.items)assert.equal(e.search(p.value,'root',{exact:true}).n,trade.n);
+const local=e.search('Ticaret','auto',{surah:2}),localSame=e.sameFrequency(local,{surah:2});assert(localSame.items.length>0);for(const p of localSame.items)assert.equal(e.search(p.value,'root',{exact:true,surah:2}).n,local.n);
+const h=e.search('haksızlık','auto',{mealData:meals});for(const p of e.sameFrequency(h,{mealData:meals}).items)assert.equal(e.search(p.value,'meal',{mealData:meals}).n,h.n);
+assert.equal(e.sameFrequency(e.search('anne baba','meal-prefix',{mealData:meals})).supported,false);
+assert(e.glossFor('lemma','آيَة',meals).label.includes('Ayet'));
+assert(e.glossFor('lemma','عَلِمَ',meals).label==='Bilmek');
+console.log('Eşit frekans, kapsam, Türkçe karşılık ve özel filtre kontrolleri geçti.');

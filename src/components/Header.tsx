@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import type { ReactNode } from 'react'
+import { useSettings } from '../lib/settings'
 
 // Sayfa geçişi bitmeden art arda hızlı "Geri" dokunuşlarını (sabırsız çift/
 // üçlü dokunma) yutar: ikinci dokunuş yeni sayfanın kendi Header'ına düşse
@@ -45,6 +46,8 @@ export function BackButton({ back, backState, label, className }: { back?: strin
 
 export default function Header({ title, back, backState, backLabel, right }: { title: ReactNode; back?: string; backState?: unknown; backLabel?: string; right?: ReactNode }) {
   const handleBack = useHandleBack(back, backState)
+  const { s, set } = useSettings()
+  const dark = s.theme === 'dark'
   return (
     <header className="sticky top-0 z-20 bg-bar border-b hairline safe-top">
       <div className="h-12 grid grid-cols-[1fr_auto_1fr] items-center px-2">
@@ -56,8 +59,8 @@ export default function Header({ title, back, backState, backLabel, right }: { t
             </button>
           )}
         </div>
-        <h1 className="text-[17px] font-semibold text-center truncate max-w-[60vw]">{title}</h1>
-        <div className="justify-self-end">{right ?? <Link to="/ayarlar" className="accent text-[17px] tap px-1" aria-label="Yazı ayarları">Aa</Link>}</div>
+        <h1 className="text-[17px] font-semibold text-center truncate max-w-[48vw]">{title}</h1>
+        <div className="justify-self-end flex items-center gap-1"><button onClick={() => set({ theme: dark ? 'light' : 'dark' })} aria-label={dark ? 'Gündüz moduna geç' : 'Gece moduna geç'} aria-pressed={dark} className="accent tap rounded-lg px-2 py-1 text-[13px] font-semibold" style={{background:'var(--accent-soft)'}}>{dark ? '☀ Gündüz' : '☾ Gece'}</button>{right ?? <Link to="/ayarlar" className="accent text-[17px] tap px-1" aria-label="Yazı ayarları">Aa</Link>}</div>
       </div>
     </header>
   )
