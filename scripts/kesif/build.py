@@ -25,4 +25,5 @@ meta=json.loads((ROOT/'data'/'surah_meta.json').read_text())
 data={'tokens':table,'verses':rows,'names':{x[0]:x[1] for x in meta},'sha256':hashlib.sha256(raw).hexdigest(),'wordCount':77429,'segments':len(raw.splitlines())}
 html=(P/'template.html').read_text(encoding='utf-8').replace('__DATA__',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('__ENGINE__',(P/'engine.cjs').read_text(encoding='utf-8'))
 (OUT/'index.html').write_text(html,encoding='utf-8')
+(OUT/'GPL-3.0.txt').write_bytes((P/'GPL-3.0.txt').read_bytes())
 print(f'Keşif: {len(rows)} ayet, {data["wordCount"]} kelime; {len(html.encode())} bytes')
