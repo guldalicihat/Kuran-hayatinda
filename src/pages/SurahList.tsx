@@ -58,6 +58,7 @@ export default function SurahList() {
   return (
     <div className="safe-bottom" onClickCapture={onClickCapture}>
       <Header title="Kur’an Hayatımda" right={<Link to="/ayarlar" className="accent text-[17px] tap px-1" aria-label="Yazı ayarları">Aa</Link>} />
+      {!q && <InstallBanner />}
       {!q && <section className="kh-hero mx-3 mt-3 mb-2 p-4" aria-label="Kur’an Hayatımda giriş">
         <div className="hero-kicker">KUR’AN’I OKU · ANLA · KEŞFET</div><h2 className="text-[27px] font-bold leading-tight mt-1 mb-1">Kur’an hayatına dokunsun.</h2>
         <p className="text-[14px] leading-relaxed" style={{color:'#e0ede4'}}>114 sure, 6.236 ayet. Kök temelli meal, anlam ve yaşamla bağlantılar.</p>
@@ -68,7 +69,6 @@ export default function SurahList() {
       <div className="flex justify-center mb-2">
         <Segmented value={s.sort} options={[{ v: 'mushaf', ad: 'Sure No' }, { v: 'nuzul', ad: 'İniş' }]} onChange={sort => set({ sort })} />
       </div>
-      {!q && <InstallBanner />}
       {lastCh && !q && (
         <Link to={`/sure/${last!.s}/${last!.a}`} state={{ direktGiris: true }} className="mx-4 mb-2 flex items-center justify-between rounded-xl px-4 py-3 tap" style={{ background: 'var(--accent-soft)' }}>
           <span><span className="muted text-xs block">Kaldığın yer</span><span className="font-medium">{lastCh.ad} {last!.a}</span></span>

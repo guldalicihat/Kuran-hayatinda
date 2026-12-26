@@ -16,8 +16,8 @@ export default defineConfig({
         name: "Kur'an Hayatında",
         short_name: 'Kur\'an',
         description: "Tüm sureler ve ayetler: Arapça, okunuş, kök temelli meal ve günlük hayat açıklamaları.",
-        theme_color: '#f2f2f7',
-        background_color: '#ffffff',
+        theme_color: '#21684f',
+        background_color: '#f4f7f3',
         display: 'standalone',
         lang: 'tr',
         // Android'de PWA olarak yüklerken doğru simge/splash için PNG boyutları şart;
