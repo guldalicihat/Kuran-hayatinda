@@ -12,9 +12,9 @@ function Dis({ href, className, style, children, testid }: { href: string; class
 export default function CommunityPage() {
   usePageMeta('Topluluk', "Kur'an Hayatında Telegram topluluğu: her sabah bir ayet, İyilik Köprüsü ile yardımlaşma, hafta sonu namaz buluşmaları.")
   return (
-    <div className="safe-bottom">
+    <div className="safe-bottom kh-community-page">
       <Header title="Topluluk" />
-      <div className="px-4 pt-5 flex flex-col items-center text-center">
+      <div className="kh-community-intro px-4 pt-5 flex flex-col items-center text-center">
         <img src={`${import.meta.env.BASE_URL}icon.svg`} width={72} height={72} className="rounded-[22px] mb-3" alt="" />
         <h1 className="text-[24px] font-semibold tracking-tight mb-1.5">Kur'an Hayatında topluluğu</h1>
         <p className="text-[15px] muted max-w-[360px] leading-snug mb-5">Telegram kanalımızda her sabah bir ayet, yardımlaşma ve hafta sonu buluşmaları. Kayıt yok, herkese açık.</p>
@@ -26,7 +26,7 @@ export default function CommunityPage() {
         <p className="text-[12px] muted mt-2">t.me/kuranhayatimda</p>
       </div>
 
-      <div className="px-4 mt-6 space-y-3 max-w-[460px] mx-auto">
+      <div className="kh-community-cards px-4 mt-6 space-y-3 max-w-[460px] mx-auto">
         <section className="rounded-2xl card border hairline px-4 py-3.5">
           <h2 className="font-semibold text-[16px] mb-1">🌅 Her sabah bir ayet, bir adım</h2>
           <p className="text-[14px] muted leading-snug">Kök temelli meal ve günlük hayata dokunan kısa bir adım; kanalda her sabah.</p>

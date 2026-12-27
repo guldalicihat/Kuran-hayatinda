@@ -135,7 +135,7 @@ export default function AyahPage() {
   const canGoBack = location.key !== 'default' && !direktGiris
   usePageMeta(ch ? `${ch.ad} ${a}. Ayet` : '', content?.meal)
   return (
-    <div className="safe-bottom" onClickCapture={onClickCapture}>
+    <div className="safe-bottom kh-ayah-page" onClickCapture={onClickCapture}>
       <Header title={ch ? `${ch.ad} ${a}` : '…'} back={canGoBack ? '' : `/sure/${n}`} backState={canGoBack ? undefined : { a }} backLabel={canGoBack ? 'Geri' : (ch?.ad ?? 'Sure')} />
       {ayah && (
         <>
@@ -154,7 +154,7 @@ export default function AyahPage() {
       )}
       {content === undefined && <p className="p-6 text-center muted">Yükleniyor…</p>}
       {content && (
-        <>
+        <div className="kh-ayah-content-grid">
           <Section no="1." title={`Ayetin meali — ${ch?.ad ?? ''} ${a}`}>
             <span className="kh-status">{content.durum === 'incelendi' ? 'İncelendi' : 'Yapay zekâ destekli taslak'}</span>
             <p className="text-[1.05em]">“{content.meal}”</p>
@@ -209,7 +209,7 @@ export default function AyahPage() {
               <ul className="space-y-1 text-[0.95em]">{content.kaynaklar.map((k, i) => <li key={i}><a href={k.url} target="_blank" rel="noreferrer" className="accent underline">{k.ad}</a></li>)}</ul>
             </Section>
           )}
-        </>
+        </div>
       )}
       {content === null && ayah && (
         <>

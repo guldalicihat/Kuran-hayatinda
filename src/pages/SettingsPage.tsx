@@ -21,8 +21,9 @@ export default function SettingsPage() {
     const arr = [...s.layers]; [arr[i], arr[j]] = [arr[j], arr[i]]; set({ layers: arr })
   }
   return (
-    <div className="safe-bottom">
+    <div className="safe-bottom kh-settings-page">
       <Header title="Ayarlar" right={<span />} />
+      <div className="kh-settings-grid">
       <Row><div className="flex justify-center"><Segmented value={s.theme} options={[{ v: 'light', ad: 'Aydınlık' }, { v: 'dark', ad: 'Karanlık' }]} onChange={theme => set({ theme })} /></div></Row>
       <Row><div className="flex justify-center"><Segmented value={s.sort} options={[{ v: 'mushaf', ad: 'Sure No' }, { v: 'nuzul', ad: 'İniş' }]} onChange={sort => set({ sort })} /></div></Row>
       <Row><div className="flex items-center justify-between"><span>Meal İsmini Göster</span><Toggle on={s.showMealName} onChange={v => set({ showMealName: v })} /></div></Row>
@@ -82,6 +83,7 @@ export default function SettingsPage() {
           ))}
         </ul>
       </Row>
+      </div>
     </div>
   )
 }

@@ -56,7 +56,7 @@ export default function SurahList() {
     : [{ ad: '', items: list }]
   const lastCh = last ? chapters.find(c => c.n === last.s) : undefined
   return (
-    <div className="safe-bottom" onClickCapture={onClickCapture}>
+    <div className="safe-bottom kh-home-page" onClickCapture={onClickCapture}>
       <Header title="Kur’an Hayatımda" right={<Link to="/ayarlar" className="accent text-[17px] tap px-1" aria-label="Yazı ayarları">Aa</Link>} />
       {!q && <InstallBanner />}
       {!q && <section className="kh-hero mx-3 mt-3 mb-2 p-4" aria-label="Kur’an Hayatımda giriş">

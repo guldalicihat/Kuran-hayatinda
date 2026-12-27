@@ -23,7 +23,8 @@ export default function TabBar() {
       // elemanı kendi katmanına alıp bunu önlüyor.
       style={{ paddingBottom: 'env(safe-area-inset-bottom)', transform: 'translateZ(0)' }}
     >
-      <div className="mx-auto max-w-[560px] md:max-w-[700px] lg:max-w-[860px] grid grid-cols-6 gap-0.5 px-1.5 py-1">
+      <div className="kh-nav-grid mx-auto max-w-[560px] md:max-w-[700px] lg:max-w-[860px] grid grid-cols-6 gap-0.5 px-1.5 py-1">
+        <span className="kh-web-brand" aria-hidden="true"><img src={import.meta.env.BASE_URL+'icon.svg'} width={35} height={35} alt="" /><span>Kur’an Hayatımda</span></span>
         {tabs.flatMap((t,i) => {
           const item = <NavLink key={t.to} to={t.to} end={t.to === '/'} aria-label={t.ad} aria-current={t.to === "/" && reading ? "page" : undefined} className={({ isActive }) => `kh-navitem tap ${isActive || (t.to === "/" && reading) ? 'active' : 'muted'}`}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{t.icon}</svg>

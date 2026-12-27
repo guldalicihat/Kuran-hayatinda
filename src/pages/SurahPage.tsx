@@ -99,7 +99,7 @@ export default function SurahPage() {
     ch ? `${ch.ad} suresi (${ch.ayet} ayet, ${ch.tip === 'mekki' ? 'Mekki' : 'Medeni'}) — kök temelli Türkçe meal ve her ayetin günlük hayatla bağlantısını kuran açıklamalar.` : undefined,
   )
   return (
-    <div className="safe-bottom" onClickCapture={onClickCapture}>
+    <div className="safe-bottom kh-surah-page" onClickCapture={onClickCapture}>
       <Header title={ch?.ad ?? '…'} back={loc.key !== 'default' ? '' : '/'} backLabel={loc.key !== 'default' ? 'Geri' : 'Sureler'} />
       <FilterInput value={q} onChange={setQ} placeholder="Ayet numarası veya Türkçe kelime" />
       {ch && (
@@ -109,9 +109,11 @@ export default function SurahPage() {
         <p className="arabic text-center px-4 pb-2 !text-[1.1em]" style={{ fontSize: 'calc(var(--size-arabic) * 0.95)' }}>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
       )}
       {!surah && <p className="p-6 text-center muted">Yükleniyor…</p>}
-      {items.map(a => (
-        <AyetCard key={a.n} sure={n} ayet={a} meal={meals[a.n]} hasContent={has.has(a.n)} />
-      ))}
+      <div className="kh-verse-list">
+        {items.map(a => (
+          <AyetCard key={a.n} sure={n} ayet={a} meal={meals[a.n]} hasContent={has.has(a.n)} />
+        ))}
+      </div>
       {surah && items.length === 0 && <p className="p-6 text-center muted">Eşleşen ayet yok.</p>}
       {surah && (prevCh || nextCh) && (
         <div className="flex justify-between px-4 py-4">

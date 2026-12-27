@@ -15,7 +15,7 @@ export default function App() {
     <>
       <div className="min-h-screen flex">
         <div className="flex-1 min-w-0 flex justify-center">
-          <div className="w-full min-w-0 max-w-[560px] md:max-w-[700px] lg:max-w-[860px] relative">
+          <div className="kh-app-shell w-full min-w-0 max-w-[560px] md:max-w-[700px] lg:max-w-[860px] relative">
             <div data-gesture-surface className="kh-route-surface">
             <Routes>
               <Route path="/" element={<SurahList />} />

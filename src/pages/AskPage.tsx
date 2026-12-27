@@ -111,17 +111,17 @@ export default function AskPage() {
   )
 
   return (
-    <div className="safe-bottom" onClickCapture={onClickCapture}>
+    <div className="safe-bottom kh-ask-page" onClickCapture={onClickCapture}>
       <Header title="Kur’an’a Sor" />
-      <div className={empty ? 'px-5 flex flex-col items-center' : 'px-4 pt-3 pb-1'} style={empty ? { paddingTop: '24px' } : undefined}>
+      <div className={empty ? 'kh-ask-intro px-5 flex flex-col items-center' : 'kh-ask-search px-4 pt-3 pb-1'} style={empty ? { paddingTop: '24px' } : undefined}>
         {empty && (
-          <div className="w-16 h-16 rounded-[22px] flex items-center justify-center mb-4" style={{ background: 'var(--accent-soft)' }}>
+          <div className="kh-ask-icon w-16 h-16 rounded-[22px] flex items-center justify-center mb-4" style={{ background: 'var(--accent-soft)' }}>
             <ChatIcon size={30} className="accent" />
           </div>
         )}
-        {empty && <h1 className="text-[24px] font-semibold tracking-tight mb-1.5">Kur’an’da ne arıyorsun?</h1>}
-        {empty && <p className="text-[15px] muted mb-6 text-center max-w-[340px] leading-snug">Bir konuyu merak mı ediyorsun? Türkçe yaz; ilgili ayetleri ve günlük hayat açıklamalarını bulalım. Sure:ayet (8:65) ile doğrudan ayete git.</p>}
-        <div className={empty ? 'w-full max-w-[440px]' : undefined}>{kutu}</div>
+        {empty && <h1 className="kh-ask-title text-[24px] font-semibold tracking-tight mb-1.5">Kur’an’da ne arıyorsun?</h1>}
+        {empty && <p className="kh-ask-copy text-[15px] muted mb-6 text-center max-w-[340px] leading-snug">Bir konuyu merak mı ediyorsun? Türkçe yaz; ilgili ayetleri ve günlük hayat açıklamalarını bulalım. Sure:ayet (8:65) ile doğrudan ayete git.</p>}
+        <div className={empty ? 'kh-ask-input w-full max-w-[440px]' : undefined}>{kutu}</div>
         {empty && (
           <a href={import.meta.env.BASE_URL + 'kesif/'} data-testid="kesif-motoru" className="mt-4 w-full max-w-[460px] rounded-2xl px-4 py-3.5 flex items-center gap-3 tap" style={{ background: 'var(--accent-soft)' }}>
             <span className="text-[26px]" aria-hidden>📖</span>
@@ -130,7 +130,7 @@ export default function AskPage() {
           </a>
         )}
         {empty && (
-          <div className="mt-6 w-full max-w-[460px]">
+          <div className="kh-ask-examples mt-6 w-full max-w-[460px]">
             <p className="text-[12px] muted uppercase tracking-wide mb-2 px-1">Örnek sorular</p>
             <div className="flex flex-wrap gap-2">
               {ORNEKLER.map(o => (
@@ -140,7 +140,7 @@ export default function AskPage() {
           </div>
         )}
         {empty && (
-          <div className="mt-8 w-full max-w-[460px] rounded-2xl card border hairline px-4 py-3.5 text-[13px] leading-relaxed">
+          <div className="kh-ask-help mt-8 w-full max-w-[460px] rounded-2xl card border hairline px-4 py-3.5 text-[13px] leading-relaxed">
             <p className="font-semibold mb-1.5">Nasıl çalışır?</p>
             <ul className="space-y-1 muted">
               <li className="flex gap-2"><span className="accent">•</span><span>Ayetler sitedeki kök temelli mealden alınır; hiçbir metin yapay zekâ tarafından anında üretilmez.</span></li>
@@ -168,7 +168,7 @@ export default function AskPage() {
       )}
 
       {!empty && verses.length > 0 && (
-        <div className="px-4 space-y-3">
+        <div className="kh-ask-results px-4 space-y-3">
           {verses.map((v, i) => {
             const key = `${v.sure}:${v.ayet}`
             const meta = topics.ayetler[key]
@@ -192,13 +192,13 @@ export default function AskPage() {
               </Link>
             )
           })}
-          <p className="pt-2 pb-4 text-[12px] muted text-center leading-snug">Sıralama konu sözlüğü ve meal/açıklama eşleşmesiyle yapılır; yapay zekâ yorumu içermez. Ayete dokununca tam açıklama açılır.</p>
+          <p className="kh-ask-result-note pt-2 pb-4 text-[12px] muted text-center leading-snug">Sıralama konu sözlüğü ve meal/açıklama eşleşmesiyle yapılır; yapay zekâ yorumu içermez. Ayete dokununca tam açıklama açılır.</p>
         </div>
       )}
       {!empty && metinKalan.length > 0 && (
         <div className="mt-2" data-testid="metin-sonuclari">
           <p className="px-4 pb-1 text-[12px] muted uppercase tracking-wide">Metinde geçen ayetler{metin.length >= 60 ? ' (ilk 60)' : ''}</p>
-          <ul className="card border-t hairline">
+          <ul className="kh-ask-textlist card border-t hairline">
             {metinKalan.map(r => (
               <li key={`m${r.sure}:${r.ayet}`} className="border-b hairline">
                 <Link to={`/sure/${r.sure}/${r.ayet}`} className="block px-4 py-3 tap">
