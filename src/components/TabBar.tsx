@@ -1,5 +1,4 @@
 import { NavLink, useLocation } from 'react-router-dom'
-import { MobileAdRow } from './AdRail'
 
 const tabs = [
   { to: '/', ad: 'Sureler', icon: <path d="M4 5.5C7 4 9.5 4 12 5.5c2.5-1.5 5-1.5 8 0v13c-3-1.5-5.5-1.5-8 0-2.5-1.5-5-1.5-8 0zM12 5.5v13" /> },
@@ -16,7 +15,7 @@ export default function TabBar() {
     <nav
       aria-label="Ana menü"
       data-no-swipe
-      className="fixed bottom-0 left-0 right-0 xl:left-[240px] xl:right-[240px] z-30 bg-bar border-t hairline kh-bottom-nav"
+      className="fixed bottom-0 left-0 right-0 z-30 bg-bar border-t hairline kh-bottom-nav"
       // iOS Safari'nin bilinen bir hatası: sabit (fixed) konumlu elemanlar,
       // kendi birleştirme (compositing) katmanına alınmazsa hızlı kaydırma
       // sırasında eski konumlarında "takılı" görünüp içerikle birlikte
@@ -24,7 +23,6 @@ export default function TabBar() {
       // elemanı kendi katmanına alıp bunu önlüyor.
       style={{ paddingBottom: 'env(safe-area-inset-bottom)', transform: 'translateZ(0)' }}
     >
-      <MobileAdRow />
       <div className="mx-auto max-w-[560px] md:max-w-[700px] lg:max-w-[860px] grid grid-cols-6 gap-0.5 px-1.5 py-1">
         {tabs.flatMap((t,i) => {
           const item = <NavLink key={t.to} to={t.to} end={t.to === '/'} aria-label={t.ad} aria-current={t.to === "/" && reading ? "page" : undefined} className={({ isActive }) => `kh-navitem tap ${isActive || (t.to === "/" && reading) ? 'active' : 'muted'}`}>

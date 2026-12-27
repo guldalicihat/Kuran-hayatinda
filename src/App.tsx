@@ -1,6 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import TabBar from './components/TabBar'
-import AdRail, { AD_BANNER_WIDTH } from './components/AdRail'
 import SurahList from './pages/SurahList'
 import SurahPage from './pages/SurahPage'
 import AyahPage from './pages/AyahPage'
@@ -14,12 +13,7 @@ export default function App() {
   useSwipeBack()
   return (
     <>
-      <AdRail />
-      {/* xl'de sol ve sağ banner kadar boşluk ayrılır ki içerik onlarla
-          çakışmadan, kalan alanda yeniden ortalansın (tesadüfi geniş ekran
-          boşluğuna güvenmek yerine). */}
       <div className="min-h-screen flex">
-        <div className="hidden xl:block shrink-0" style={{ width: AD_BANNER_WIDTH }} />
         <div className="flex-1 min-w-0 flex justify-center">
           <div className="w-full min-w-0 max-w-[560px] md:max-w-[700px] lg:max-w-[860px] relative">
             <div data-gesture-surface className="kh-route-surface">
@@ -37,7 +31,6 @@ export default function App() {
             <TabBar />
           </div>
         </div>
-        <div className="hidden xl:block shrink-0" style={{ width: AD_BANNER_WIDTH }} />
       </div>
     </>
   )

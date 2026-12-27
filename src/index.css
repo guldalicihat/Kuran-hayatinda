@@ -78,14 +78,8 @@ body {
 .muted { color: var(--muted); }
 .divider { width: 30%; height: 1px; background: var(--line); margin: 10px auto; }
 .tap:active { opacity: .6; }
-/* TabBar artık tek fixed kutu: reklam şeridi (mobilde) + sekme satırı,
-   güvenli alan dolgusu (safe-area-inset-bottom) dış kutuda tek sefer
-   uygulanıyor. Ölçülen doğal yükseklik ~93px (mobil, reklamlı) /
-   ~58px (xl, reklamsız); birkaç piksel pay bırakıldı. */
-.safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 112px); }
-@media (min-width: 1280px) {
-  .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 76px); }
-}
+/* Alt menü yüksekliği ve iOS güvenli alanı için içerik payı. */
+.safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 76px); }
 .safe-top { padding-top: env(safe-area-inset-top); }
 input[type="range"] { accent-color: var(--accent); }
 
