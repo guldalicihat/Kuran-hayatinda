@@ -15,3 +15,6 @@ data/rejected_*.json
 
 # Üretilen Keşif Motoru (prebuild ve predev)
 public/kesif/
+
+# Source-verified generated Esma module
+src/lib/esma.generated.ts

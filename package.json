@@ -9,8 +9,8 @@
     "preview": "vite preview",
     "data": "python3 scripts/build_data.py",
     "check": "python3 scripts/check_data.py",
-    "prebuild": "python3 scripts/kesif/build.py",
-    "predev": "python3 scripts/kesif/build.py",
+    "prebuild": "python3 scripts/kesif/build.py && python3 scripts/build_esma.py",
+    "predev": "python3 scripts/kesif/build.py && python3 scripts/build_esma.py",
     "test:kesif": "python3 scripts/kesif/build.py && node scripts/kesif/test.cjs"
   },
   "dependencies": {
