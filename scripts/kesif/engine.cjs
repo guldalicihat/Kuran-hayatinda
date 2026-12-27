@@ -1,7 +1,9 @@
 (function(g){
 "use strict";
 const strip=s=>String(s).normalize("NFC").replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g,"").replace(/ٱ/g,"ا");
-const normTR=s=>String(s).toLocaleLowerCase("tr-TR").trim();
+// Normalize only comparison keys, not source text: ranges index the original
+// meal string even when the source contains decomposed Unicode.
+const normTR=s=>String(s).normalize("NFC").toLocaleLowerCase("tr-TR").replace(/[‘’\u02BC]/g,"'").trim();
 const DICT=[
 ["Namaz / salât","lemma","صَلاة"],["Namaz ve salât kökü (صلو)","root","صلو"],["Namaz ile ilişkili diğer kök (صلي)","root","صلي"],
 ["Sabır","root","صبر"],["Şükür","root","شكر"],["Rahmet","root","رحم"],["Adalet","root","عدل"],["Zulüm","root","ظلم"],["Dua","root","دعو"],["Bağışlanma","root","غفر"],["İman","root","أمن"],["İnfak","root","نفق"],["Zekât","lemma","زَكاة"],["Dünya","lemma","دُنْيا"],["Ahir / son (tüm lemma kullanımları)","lemma","آخِر"],["Melek","lemma","مَلَك"],["Şeytan","lemma","شَيْطان"],["Hayat","lemma","حَياة"],["Ölüm","lemma","مَوْت"],["Gün","lemma","يَوْم"],["Ay (takvim)","lemma","شَهْر"],["Erkek / adam","lemma","رَجُل"],["Allah","lemma","اللَّه"],["Tesbih","root","سبح"],["Hamd","root","حمد"],["Secde","root","سجد"],["Rükû","root","ركع"],["Kıyam / ikame","root","قوم"],["Tövbe","root","توب"],["Tevekkül","root","وكل"],["Tevhit / bir","root","وحد"],["İlim","root","علم"],["Hidayet","root","هدي"],["Hak","root","حقق"],["Hakikat / gerçek","root","حقق"],["Doğruluk","root","صدق"],["Yalan","root","كذب"],["Cennet / bahçe kökü","root","جنن"],["Ateş","lemma","نار"],["Nimet","root","نعم"],["Rızık","root","رزق"],["Kalp","root","قلب"],
@@ -9,7 +11,10 @@ const DICT=[
 const aliases={"salat":"Namaz / salât","salât":"Namaz / salât","zekat":"Zekât","tövbe":"Tövbe","tevbe":"Tövbe","rükü":"Rükû","rüku":"Rükû","ay":"Ay (takvim)","adam":"Erkek / adam","ahiret":"Ahiret (son/sonraki)","para":"Para / mal","mal":"Para / mal","hakikat":"Hakikat / gerçek","gerçek":"Hakikat / gerçek","merhametli":"Merhamet","kuran":"Kur’an","kur'an":"Kur’an","kur’an":"Kur’an"};
 DICT.push(["Kur’an","lemma","قُرْءان"]);
 function concept(q){const n=normTR(q);return DICT.find(x=>normTR(x[0])===n||normTR(x[0].split(" / ")[0])===n||x[0]===aliases[n])}
-const trWords=s=>Array.from(String(s).normalize("NFC").matchAll(/[\p{L}\p{M}\p{N}]+/gu),m=>({word:normTR(m[0]),start:m.index,end:m.index+m[0].length}));
+// Keep internal apostrophes (including attached Turkish suffixes) in the
+// written word. U+02BC is a Unicode letter, so exclude it from the base run
+// and permit it only as a connector between two runs.
+const trWords=s=>Array.from(String(s).matchAll(/(?:(?!\u02BC)[\p{L}\p{M}\p{N}])+(?:['‘’\u02BC](?:(?!\u02BC)[\p{L}\p{M}\p{N}])+)*/gu),m=>({word:normTR(m[0]),start:m.index,end:m.index+m[0].length}));
 function trRanges(text,q){const needle=trWords(q).map(x=>x.word),words=trWords(text),out=[];if(!needle.length)return out;for(let i=0;i+needle.length<=words.length;i++)if(needle.every((x,j)=>x===words[i+j].word))out.push([words[i].start,words[i+needle.length-1].end]);return out}
 
 function approxRanges(text,q){const needle=trWords(q).map(x=>x.word),words=trWords(text);if(!needle.length||!needle.every(term=>words.some(w=>w.word===term||(term.length>=3&&w.word.startsWith(term)))))return[];return words.filter(w=>needle.some(term=>w.word===term||(term.length>=3&&w.word.startsWith(term)))).map(w=>[w.start,w.end])}

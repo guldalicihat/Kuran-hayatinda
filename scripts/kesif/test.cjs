@@ -69,3 +69,63 @@ assert.equal(e.frequencyGroups('lemma',{target:1.5}).supported,false);
 assert.equal(e.frequencyGroups('meal',{target:3}).supported,false);
 assert.deepEqual(e.frequencyGroups('lemma',{target:999999}).groups,[]);
 console.log('Exact repeat, scope, normalization, meal and equal-frequency grouping parity assertions passed.');
+
+// Internal Turkish apostrophes are part of the written word, not independent
+// pieces. Keep the actual two verses from the project corpus for reproduction.
+const sampleRefs=new Set(['17:89','18:54']);
+const sampleMeals={...meals,meals:meals.meals.map((v,i)=>sampleRefs.has(d.verses[i].slice(0,2).join(':'))?v:['',v[1]])};
+const countMeal=(q,data=meals,surah)=>e.search(q,'meal',{mealData:data,surah});
+for(const q of ['da','an','kur'])assert.equal(countMeal(q,sampleMeals).n,0);
+for(const q of ["Kur'an'da","Kur’an’da","Kurʼanʼda","Kur‘an‘da","KUR'AN'DA"]){
+ const r=countMeal(q,sampleMeals);
+ assert.equal(r.n,2);assert.equal(r.results.length,2);
+ assert.deepEqual(r.results.map(v=>v.s+':'+v.a),['17:89','18:54']);
+ for(const v of r.results){assert.equal(v.ranges.length,1);const [a,b]=v.ranges[0];assert.equal(v.meal.slice(a,b),"Kur'an'da")}
+}
+assert.equal(countMeal("Kur'an'da",sampleMeals,17).n,1);
+assert.equal(countMeal("Kur'an",sampleMeals).n,0);
+assert.equal(e.search("Kur'an",'meal-prefix',{mealData:sampleMeals}).n,2);
+assert.equal(countMeal("Kur'an'da insanlar",sampleMeals).n,2);
+const sampleFrequency=e.frequencyGroups('meal',{target:2,mealData:sampleMeals}).groups[0].items;
+assert(sampleFrequency.some(x=>x.value==="kur'an'da"));assert(!sampleFrequency.some(x=>['da','an','kur'].includes(x.value)));
+const sampleEqual=e.sameFrequency(countMeal("Kur'an'da",sampleMeals),{mealData:sampleMeals});
+assert(!sampleEqual.items.some(x=>['da','an','kur'].includes(x.value)));
+for(const item of sampleEqual.items)assert.equal(countMeal(item.value,sampleMeals).n,2);
+
+// Decomposed Unicode and apostrophe styles preserve original-string offsets;
+// a standalone conjunction is still counted and highlighted.
+const synthetic={...meals,meals:meals.meals.map((v,i)=>i===0?["I\u0307MAN, Kurʼanʼda; da ve ‘an’ ile ʼörnekʼ.",'taslak']:['',v[1]])};
+for(const [q,display] of [['İman','I\u0307MAN'],["KUR’AN’DA","Kurʼanʼda"],['da','da'],['an','an'],['örnek','örnek']]){
+ const r=countMeal(q,synthetic);assert.equal(r.n,1);
+ const v=r.results[0],[a,b]=v.ranges[0];assert.equal(v.meal.slice(a,b),display);
+}
+assert.equal(countMeal("iman kur'an'da",synthetic).n,1);
+assert.equal(e.search("Kur'an",'meal-prefix',{mealData:synthetic}).n,1);
+assert.equal(e.search("Kurʼan",'auto',{mealData:meals}).spec.mode,e.search("Kur'an",'auto',{mealData:meals}).spec.mode);
+
+// Independently scan the complete corpus using character states, not the
+// production tokenizer regex; then compare the result and actual highlights.
+const marks=/^[\p{L}\p{M}\p{N}]$/u,ap=new Set(["'","‘","’","\u02BC"]),isWord=c=>!!c&&marks.test(c)&&!ap.has(c);
+const key=s=>s.normalize('NFC').toLocaleLowerCase('tr-TR').replace(/[‘’\u02BC]/g,"'");
+const reference=new Map();
+for(const [text] of meals.meals){
+ const chars=Array.from(text);let word='';
+ for(let i=0;i<chars.length;i++){
+   const c=chars[i];
+   if(isWord(c)||(ap.has(c)&&word&&isWord(chars[i+1])))word+=c;
+   else if(word){const k=key(word);reference.set(k,(reference.get(k)||0)+1);word=''}
+ }
+ if(word){const k=key(word);reference.set(k,(reference.get(k)||0)+1)}
+}
+for(const q of ['da','an','kur',"Kur'an'da","Kur’an’da","Kurʼanʼda","KUR'AN'DA","Kur'an",'haksızlık','İman']){
+ const result=countMeal(q),expected=reference.get(key(q))||0;
+ assert.equal(result.n,expected,q);
+ assert.equal(result.results.reduce((n,v)=>n+v.hits,0),result.n);
+ for(const v of result.results)for(const [a,b] of v.ranges)assert.equal(key(v.meal.slice(a,b)),key(q));
+}
+const groupedMeal=e.frequencyGroups('meal',{min:2,mealData:meals});
+for(const g of groupedMeal.groups)for(const item of g.items)assert.equal(reference.get(item.value),g.n,item.value);
+const oneMeal=e.frequencyGroups('meal',{target:1,mealData:meals}).groups[0];
+assert.equal(oneMeal.items.length,[...reference.values()].filter(x=>x===1).length);
+for(const item of oneMeal.items)assert.equal(reference.get(item.value),1);
+console.log('Apostrophe regression, Unicode offsets and entire 6236-verse Turkish frequency index verified:', ['da','an','kur',"kur'an'da","kur'an"].map(q=>[q,reference.get(q)||0]));
