@@ -128,7 +128,7 @@ html{overscroll-behavior-x:contain}
 
 
 /* Tablet and web: a fluid page, responsive cards, and an ordinary website navigation.
-   Up to 699px the original phone app layout and bottom navigation remain untouched. */
+   Phones and portrait tablets use the shared seven-destination app navigation. */
 .kh-web-brand{display:none}
 @media (min-width:700px){
   .kh-app-shell{width:calc(100% - 32px);max-width:1800px}
@@ -175,7 +175,7 @@ html{overscroll-behavior-x:contain}
   .kh-home-page section>h2.sticky{top:calc(var(--kh-web-nav-height) + 48px)}
   .kh-verse-card{scroll-margin-top:calc(var(--kh-web-nav-height) + 58px)}
   .kh-bottom-nav{top:0;bottom:auto;left:0;right:0;padding-top:env(safe-area-inset-top);padding-bottom:0!important;border-top:0;border-bottom:1px solid var(--line);box-shadow:0 4px 16px #00000009}
-  .kh-nav-grid{width:calc(100% - 36px);max-width:1800px;grid-template-columns:auto repeat(6,minmax(0,1fr));gap:5px;padding:5px 0;min-height:64px;align-items:center}
+  .kh-nav-grid{width:calc(100% - 36px);max-width:1800px;grid-template-columns:auto repeat(7,minmax(0,1fr));gap:5px;padding:5px 0;min-height:64px;align-items:center}
   .kh-web-brand{display:flex;align-items:center;gap:9px;padding:0 10px 0 2px;color:var(--accent);font-weight:750;font-size:17px;white-space:nowrap}
   .kh-web-brand>img{border-radius:10px;flex-shrink:0}
   .kh-web-brand>span{display:none}
@@ -183,12 +183,11 @@ html{overscroll-behavior-x:contain}
   .kh-bottom-nav .kh-navitem svg{width:28px;height:28px;padding:3px;flex-shrink:0}
   .kh-bottom-nav .kh-navitem.active{background:var(--accent-soft)}
   .kh-bottom-nav .kh-navitem.active svg{background:transparent;transform:none}
-  .kh-home-page .kh-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 26px;align-items:center;padding:28px}
+  .kh-home-page .kh-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 26px;align-items:center;padding:24px 28px}
   .kh-home-page .kh-hero>.hero-kicker{grid-column:1;grid-row:1;margin:0}
   .kh-home-page .kh-hero>h2{grid-column:1;grid-row:2;margin:0}
   .kh-home-page .kh-hero>p{grid-column:1;grid-row:3;margin:0}
-  .kh-home-page .kh-hero>.grid{grid-column:2;grid-row:1/3;margin:0}
-  .kh-home-page .kh-hero>a{grid-column:2;grid-row:3;margin:0}
+  .kh-home-page .kh-hero>a.kh-home-community{grid-column:2;grid-row:1/4;margin:0;justify-self:end;align-self:center}
   .kh-verse-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;padding:0 12px}
   .kh-verse-list>.kh-verse-card{margin:0;min-width:0}
   .kh-ayah-content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 12px 12px;align-items:start}
@@ -208,7 +207,7 @@ html{overscroll-behavior-x:contain}
   .kh-home-page .kh-list{grid-template-columns:repeat(4,minmax(0,1fr))}
   .kh-favorites-page .kh-list,.kh-ask-results,.kh-ask-textlist,.kh-community-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
   .kh-settings-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .kh-nav-grid{grid-template-columns:minmax(260px,1.4fr) repeat(6,minmax(0,1fr))}
+  .kh-nav-grid{grid-template-columns:minmax(245px,1.25fr) repeat(7,minmax(0,1fr))}
 }
 
 /* Ayet paylaşım kartları: her cihazda gerçek kaynak metniyle yerel PNG üretimi. */
@@ -291,3 +290,26 @@ html{overscroll-behavior-x:contain}
 @media(min-width:1350px){.esma-name-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.esma-hero{padding:30px 36px}}
 
 @media(max-width:380px){.esma-page header h1{font-size:15px}.esma-page header button[aria-label$="moduna geç"]{white-space:nowrap;font-size:11px;padding:5px}}
+
+/* Seven core destinations. A single app-style row at ordinary phone sizes;
+   the narrowest screens use two spacious rows instead of tiny touch targets. */
+.kh-home-community{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;margin-top:10px;border-radius:11px;border:1px solid #a6c4ad;background:#ffffff12;color:#fff;font-size:14px;font-weight:700;max-width:100%;text-decoration:none}
+.kh-home-community svg{flex-shrink:0}.kh-home-community .kh-community-external{color:#e7dbc0;margin-left:2px}
+@media(max-width:899px){
+  .kh-nav-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;width:100%;max-width:860px;box-sizing:border-box;padding:4px max(4px,env(safe-area-inset-right)) 4px max(4px,env(safe-area-inset-left))}
+  .kh-navitem{min-height:54px;font-size:11px;line-height:1.15;padding:4px 1px;gap:3px;white-space:nowrap}
+  .kh-navitem svg{width:40px;height:28px;padding:3px 8px;flex-shrink:0}
+  .kh-navitem>span{display:block;min-width:0}
+}
+@media(min-width:560px) and (max-width:899px){.kh-navitem{font-size:11px;min-height:57px}}
+@media(max-width:344px){
+  .kh-nav-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:1px 0;padding-block:3px}
+  .kh-nav-grid>.kh-navitem{grid-column:span 3;min-height:49px;padding:3px 1px;font-size:11px;gap:2px}
+  .kh-nav-grid>.kh-navitem:nth-of-type(n+5){grid-column:span 4}
+  .kh-navitem svg{width:40px;height:26px;padding:2px 8px}
+  .safe-bottom{padding-bottom:calc(env(safe-area-inset-bottom) + 120px)}
+}
+@media(min-width:900px){.kh-nav-grid{display:grid}.kh-home-community{font-size:15px}}
+.kh-navitem:focus-visible{outline-offset:-2px}
+
+@media(max-width:380px){.kh-home-page header h1{font-size:15px}.kh-home-page header button[aria-label$="moduna geç"]{white-space:nowrap;font-size:11px;padding:5px}}

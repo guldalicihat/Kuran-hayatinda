@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { BAGLANTILAR } from '../lib/baglantilar'
 import Header from '../components/Header'
 import FilterInput from '../components/FilterInput'
 import Segmented from '../components/Segmented'
@@ -62,9 +63,10 @@ export default function SurahList() {
       {!q && <section className="kh-hero mx-3 mt-3 mb-2 p-4" aria-label="Kur’an Hayatımda giriş">
         <div className="hero-kicker">KUR’AN’I OKU · ANLA · KEŞFET</div><h2 className="text-[27px] font-bold leading-tight mt-1 mb-1">Kur’an hayatına dokunsun.</h2>
         <p className="text-[14px] leading-relaxed" style={{color:'#e0ede4'}}>114 sure, 6.236 ayet. Kök temelli meal, anlam ve yaşamla bağlantılar.</p>
-        <div className="grid grid-cols-2 gap-2 mt-4"><a href={import.meta.env.BASE_URL+'kesif/'} className="hero-action primary tap" data-testid="home-kesif">Keşif Motoru</a><Link to="/sor" className="hero-action secondary tap">Kur’an’a Sor</Link></div>
-        <a href={import.meta.env.BASE_URL+'kesif/#learn=connections'} className="hero-action secondary tap mt-2 block text-center" data-testid="home-learning">Öğrenme Merkezi · 6 araştırma aracı</a>
-        <Link to="/esma" className="hero-action secondary tap mt-2 block text-center" data-testid="home-esma">✧ Esmâ, Dua ve Zikir</Link>
+        <a href={BAGLANTILAR.telegramKanal} target="_blank" rel="noopener noreferrer" className="kh-home-community tap" data-testid="home-community">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2 15 22 11 13 2 9 22 2Z"/></svg>
+          <span>Topluluğumuza katıl</span><svg className="kh-community-external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
       </section>}
       <FilterInput value={q} onChange={setQ} placeholder="Sure adı, anlamı veya numarası" />
       <div className="flex items-center justify-between px-4 pt-2"><h2 className="font-semibold text-[18px]">Sureler</h2><span className="muted text-[13px]">{list.length} sure</span></div>
