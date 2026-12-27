@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLayoutEffect } from 'react'
+import type { ReactNode, MouseEvent } from 'react'
+import { Link, useLocation, useNavigationType } from 'react-router-dom'
 
 type Item = { id: string; to?: string; href?: string; label: string; short: string; icon: ReactNode }
 const base = import.meta.env.BASE_URL
@@ -14,7 +15,35 @@ const items: Item[] = [
 ]
 
 export default function TabBar() {
-  const { pathname } = useLocation()
+  const location = useLocation()
+  const { pathname } = location
+  const navigationType = useNavigationType()
+  useLayoutEffect(() => {
+    const state = location.state as { navTop?: boolean } | null
+    let crossTop = false
+    try {
+      const raw = sessionStorage.getItem('kh:nav-top-reader')
+      if (raw) {
+        const mark = JSON.parse(raw)
+        crossTop = mark.path === pathname && Date.now() - mark.at >= 0 && Date.now() - mark.at < 60000
+        // The home list consumes its own mark only after its data is ready.
+        if (!crossTop || pathname !== '/') sessionStorage.removeItem('kh:nav-top-reader')
+      }
+    } catch { /* optional cross-document marker */ }
+    if (crossTop || (state?.navTop && navigationType !== 'POP')) window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [location.key, location.state, navigationType, pathname])
+  const menuClick = (item: Item, event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (item.to && pathname === item.to) {
+      // A re-tap scrolls the existing screen, without reinitializing its form or selected subtab.
+      event.preventDefault()
+      window.scrollTo({ top: 0, behavior: 'auto' })
+      return
+    }
+    if (item.href) {
+      try { sessionStorage.setItem('kh:nav-top-static', String(Date.now())) } catch { /* optional marker */ }
+    }
+  }
   return (
     <nav aria-label="Ana menü" data-no-swipe
       className="fixed bottom-0 left-0 right-0 z-30 bg-bar border-t hairline kh-bottom-nav"
@@ -25,7 +54,7 @@ export default function TabBar() {
           const active = !!item.to && (item.to === '/' ? pathname === '/' || pathname.startsWith('/sure/') : pathname === item.to || pathname.startsWith(item.to+'/'))
           const props = { className: 'kh-navitem tap '+(active?'active':'muted'), 'aria-label': item.label, 'aria-current': active?'page' as const:undefined, 'data-testid': 'nav-'+item.id }
           const content = <><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{item.icon}</svg><span>{item.short}</span></>
-          return item.href ? <a key={item.id} href={item.href} {...props}>{content}</a> : <Link key={item.id} to={item.to!} {...props}>{content}</Link>
+          return item.href ? <a key={item.id} href={item.href} {...props} onClick={e => menuClick(item, e)}>{content}</a> : <Link key={item.id} to={item.to!} state={{ navTop: true }} {...props} onClick={e => menuClick(item, e)}>{content}</Link>
         })}
       </div>
     </nav>

@@ -79,6 +79,26 @@ function create(d){
  function compare(x,y){const b=new Set(y.results.map(v=>v.vi));return {shared:x.results.filter(v=>b.has(v.vi)),difference:x.n-y.n}}
  function equalPairs(mode,min=20){const map=mode==="root"?rootStats:lemmaStats;const groups=new Map();for(const [value,v] of map)if(v.n>=min){if(!groups.has(v.n))groups.set(v.n,[]);groups.get(v.n).push(value)}
  return Array.from(groups,([n,values])=>({n,values:values.sort((a,b)=>a.localeCompare(b)),pairs:values.length*(values.length-1)/2})).filter(v=>v.values.length>1).sort((a,b)=>b.n-a.n)}
+ // Exact frequency lookup and equal-frequency discovery share the same
+ // normalization, scope and word units as the ordinary search.
+ function frequencyGroups(mode,{target=null,min=2,surah,exact=true,mealData}={}){
+   if(!['root','lemma','surface','meal'].includes(mode)|| (target!==null&&(!Number.isSafeInteger(target)||target<1)) || (target===null&&(!Number.isSafeInteger(min)||min<2)))return {supported:false,groups:[]};
+   if(mode==='meal'&&(!mealData||mealData.meals.length!==V.length))return {supported:false,groups:[]};
+   const terms=new Map(),norm=exact?v=>v:strip;
+   const add=(key,value)=>{if(!key)return;let row=terms.get(key);if(!row)terms.set(key,row={key,value,n:0,variants:new Set()});row.n++;row.variants.add(value)};
+   if(mode==='meal'){
+     V.forEach(([s],vi)=>{if(surah&&s!==Number(surah))return;for(const w of trWords(mealData.meals[vi][0]))add(w.word,w.word)});
+   }else{
+     const col=idx[mode];for(const [s,a,ids] of V){if(surah&&s!==Number(surah))continue;for(const id of ids){const v=T[id][col];if(v)add(norm(v),v)}}
+   }
+   const groups=new Map();
+   for(const term of terms.values()){
+     if(target===null?term.n<min:term.n!==target)continue;
+     if(!groups.has(term.n))groups.set(term.n,[]);
+     groups.get(term.n).push({key:term.key,value:term.value,n:term.n,variants:[...term.variants]});
+   }
+   return{supported:true,groups:[...groups].filter(([n,items])=>target!==null||items.length>1).map(([n,items])=>({n,items:items.sort((a,b)=>a.key.localeCompare(b.key)),pairs:items.length*(items.length-1)/2})).sort((a,b)=>b.n-a.n)};
+ }
  function repeatedPhrases(length=5,min=3){
    if(!Number.isInteger(length)||length<2||length>8||!Number.isInteger(min)||min<2)return [];
    const map=new Map();
@@ -119,7 +139,7 @@ function create(d){
    return null;
  }
  function candidateRoots(query,mealData){return (mealData?.glosses||[]).flatMap(([root,glosses])=>{const matches=glosses.filter(([g,n])=>trRanges(g,query).length);return matches.length?[{root,gloss:matches[0][0],n:matches.reduce((t,v)=>t+v[1],0)}]:[]}).sort((a,b)=>b.n-a.n).slice(0,10)}
- return {d,T,V,vals,search,resolve,related,compare,equalPairs,repeatedPhrases,sameFrequency,glossFor,rootStats,lemmaStats,candidateRoots};
+ return {d,T,V,vals,search,resolve,related,compare,equalPairs,frequencyGroups,repeatedPhrases,sameFrequency,glossFor,rootStats,lemmaStats,candidateRoots};
 }
 g.Kesif={create,strip,DICT};
 if(typeof module!=="undefined")module.exports=g.Kesif;

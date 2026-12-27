@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import { BAGLANTILAR } from '../lib/baglantilar'
 import Header from '../components/Header'
 import FilterInput from '../components/FilterInput'
@@ -22,6 +22,8 @@ function writeScrollY(y: number) {
 }
 
 export default function SurahList() {
+  const location=useLocation()
+  const navigationType=useNavigationType()
   const [chapters, setChapters] = useState<Chapter[]>([])
   const [q, setQ] = useState('')
   const { s, set } = useSettings()
@@ -45,9 +47,15 @@ export default function SurahList() {
   useEffect(() => {
     if (!restored.current && chapters.length > 0) {
       restored.current = true
-      window.scrollTo(0, readScrollY())
+      let crossTop=false
+      try {
+        const raw=sessionStorage.getItem('kh:nav-top-reader')
+        if(raw){const mark=JSON.parse(raw);crossTop=mark.path==='/' && Date.now()-mark.at>=0 && Date.now()-mark.at<60000;sessionStorage.removeItem('kh:nav-top-reader')}
+      } catch { /* optional cross-document marker */ }
+      const viaMenu=(location.state as {navTop?:boolean}|null)?.navTop && navigationType!=='POP'
+      if(viaMenu||crossTop){writeScrollY(0);window.scrollTo(0,0)}else window.scrollTo(0,readScrollY())
     }
-  }, [chapters])
+  }, [chapters, location.state, navigationType])
   const list = useMemo(() => {
     const f = chapters.filter(c => !q || norm(c.ad).includes(norm(q)) || norm(c.anlam).includes(norm(q)) || String(c.n) === q.trim())
     return s.sort === 'nuzul' ? [...f].sort((a, b) => a.nuzul - b.nuzul) : f
