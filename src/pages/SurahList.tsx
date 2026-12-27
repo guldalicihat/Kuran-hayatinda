@@ -63,6 +63,7 @@ export default function SurahList() {
         <div className="hero-kicker">KUR’AN’I OKU · ANLA · KEŞFET</div><h2 className="text-[27px] font-bold leading-tight mt-1 mb-1">Kur’an hayatına dokunsun.</h2>
         <p className="text-[14px] leading-relaxed" style={{color:'#e0ede4'}}>114 sure, 6.236 ayet. Kök temelli meal, anlam ve yaşamla bağlantılar.</p>
         <div className="grid grid-cols-2 gap-2 mt-4"><a href={import.meta.env.BASE_URL+'kesif/'} className="hero-action primary tap" data-testid="home-kesif">Keşif Motoru</a><Link to="/sor" className="hero-action secondary tap">Kur’an’a Sor</Link></div>
+        <a href={import.meta.env.BASE_URL+'kesif/#learn=connections'} className="hero-action secondary tap mt-2 block text-center" data-testid="home-learning">Öğrenme Merkezi · 6 araştırma aracı</a>
       </section>}
       <FilterInput value={q} onChange={setQ} placeholder="Sure adı, anlamı veya numarası" />
       <div className="flex items-center justify-between px-4 pt-2"><h2 className="font-semibold text-[18px]">Sureler</h2><span className="muted text-[13px]">{list.length} sure</span></div>
