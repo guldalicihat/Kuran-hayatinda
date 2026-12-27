@@ -67,7 +67,7 @@ function rankQuestion(q,data,td){
 }
 function initSub(id,opts={}){
  const m=modules.find(x=>x[0]===id);if(!m)return;
- current=id;out.onclick=null;
+ const old=current;current=id;out.onclick=null;if(old&&old!==id)animateNavigation(out,modules.findIndex(x=>x[0]===id)>modules.findIndex(x=>x[0]===old)?1:-1);
  nav.querySelectorAll('[data-learn-tab]').forEach(b=>{let active=b.dataset.learnTab===id;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
  const seq=++viewSeq;
  out.innerHTML='<div class="panel"><h2>'+esc(m[2])+'</h2><p class="muted" role="status">Yükleniyor…</p></div>';
@@ -243,6 +243,6 @@ document.addEventListener('click',e=>{
  else if(b.hasAttribute('data-learn-map'))openLearning('map',{query:b.dataset.learnMap});
  else if(b.hasAttribute('data-learn-conn'))openLearning('connections',{ref:b.dataset.learnConn});
 });
-const learningTab=document.querySelector('[data-tab="learning"]');learningTab.onclick=()=>{tab('learning');if(!current)initSub('connections')};
+const learningTab=document.querySelector('[data-tab="learning"]');learningTab.onclick=()=>{selectTab('learning');if(!current)initSub('connections')};
 const params=new URLSearchParams(location.hash.startsWith('#learn=')?location.hash.slice(1):location.search);if(params.get('learn')){const chosen=modules.some(x=>x[0]===params.get('learn'))?params.get('learn'):'connections';openLearning(chosen,{ref:params.get('ref')||'',query:params.get('q')||''})}
 })();

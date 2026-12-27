@@ -111,3 +111,23 @@ input[type="range"] { accent-color: var(--accent); }
 .bg-accent.text-white{color:var(--on-accent)}
 :where(button,a,input,select):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:360px){.kh-navitem{font-size:10px}.kh-hero .hero-action{font-size:13px}}
+
+/* Shared mobile interaction language. During a drag, vertical scrolling stays native;
+   the transform is applied only to the active route, never to fixed navigation. */
+html{overscroll-behavior-x:contain}
+.kh-route-surface{position:relative;min-width:0;min-height:100vh;background:var(--bg)}
+.kh-route-surface[data-swiping]{box-shadow:0 0 22px #0002;z-index:12}
+[data-kh-dragging] .kh-route-surface[data-swiping]{user-select:none;-webkit-user-select:none}
+.kh-gesture-indicator{position:fixed;left:5px;top:50%;transform:translateY(-50%);z-index:29;pointer-events:none;padding:9px 10px;border-radius:16px;color:var(--accent);background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:700;box-shadow:0 3px 12px #0001;max-width:44vw;white-space:normal}
+.kh-gesture-indicator.from-right{left:auto;right:5px}
+.kh-gesture-indicator[hidden]{display:none!important}
+.kh-bottom-nav{background:var(--bar);background:color-mix(in srgb,var(--bar) 94%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 -5px 24px #00000008}
+.kh-navitem{transition:color 160ms ease,background-color 160ms ease}
+.kh-navitem svg{width:44px;height:29px;padding:3px 10px;border-radius:18px;transition:background-color 160ms ease,transform 160ms ease}
+.kh-navitem.active{background:transparent}
+.kh-navitem.active svg{background:var(--accent-soft);transform:translateY(-1px)}
+.kh-swipe-tip{display:none}
+@media (max-width:900px) and (pointer:coarse){.kh-swipe-tip{display:block}}
+@media(prefers-reduced-motion:reduce){.kh-navitem,.kh-navitem svg{transition:none!important}}
+
+.kh-route-surface{touch-action:pan-y pinch-zoom}.kh-route-surface .overflow-x-auto,.kh-route-surface [data-no-swipe]{touch-action:pan-x pan-y pinch-zoom}

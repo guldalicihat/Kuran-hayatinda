@@ -48,7 +48,7 @@ for s,a,ids in rows:
 mealdata={'meals':meals,'glosses':[[k,v.most_common(18)] for k,v in sorted(glosses.items())],'unitGlosses':{k:{w:c.most_common(1)[0][0] for w,c in sorted(items.items()) if c} for k,items in unit_glosses.items()}}
 (ROOT/'public'/'data').mkdir(parents=True,exist_ok=True)
 (ROOT/'public'/'data'/'kesif-meal.json').write_text(json.dumps(mealdata,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
-html=(P/'template.html').read_text(encoding='utf-8').replace('__DATA__',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('__ENGINE__',(P/'engine.cjs').read_text(encoding='utf-8')).replace('__LEARNING__',(P/'learning.js').read_text(encoding='utf-8'))
+html=(P/'template.html').read_text(encoding='utf-8').replace('__DATA__',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')).replace('__ENGINE__',(P/'engine.cjs').read_text(encoding='utf-8')).replace('__LEARNING__',(P/'learning.js').read_text(encoding='utf-8')).replace('__GESTURES__',(ROOT/'src'/'lib'/'gestureController.js').read_text(encoding='utf-8').replace('export function ','function '))
 (OUT/'index.html').write_text(html,encoding='utf-8')
 (OUT/'GPL-3.0.txt').write_bytes((P/'GPL-3.0.txt').read_bytes())
 print(f'Keşif: {len(rows)} ayet, {data["wordCount"]} kelime; {len(html.encode())} bytes')

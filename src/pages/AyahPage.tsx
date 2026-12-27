@@ -145,6 +145,7 @@ export default function AyahPage() {
             <p className="okunus">{ayah.okunus}</p>
           </section>
           <FavShareRow fav={fav} onToggle={() => toggle(key)} onShare={share} copied={copied} />
+          <p className="kh-swipe-tip mx-4 mb-2 text-center muted text-[12px]">Ayetler arasında sola veya sağa kaydır · Geri dönmek için sol kenardan kaydır</p>
           <div className="mx-3 mb-3 grid grid-cols-2 gap-2">
             <a href={import.meta.env.BASE_URL+'kesif/#learn=connections&ref='+key} className="text-center rounded-xl border hairline px-2 py-3 accent tap" data-testid="ayah-learning">Ayet bağlantıları</a>
             <a href={import.meta.env.BASE_URL+'kesif/#learn=notebook&ref='+key} className="text-center rounded-xl border hairline px-2 py-3 accent tap" data-testid="ayah-notebook">Deftere ekle</a>
@@ -236,8 +237,8 @@ export default function AyahPage() {
       )}
       {ayah && <FavShareRow fav={fav} onToggle={() => toggle(key)} onShare={share} copied={copied} />}
       <div className="flex justify-between px-4 py-4">
-        {prev ? <Link to={prev} className="accent tap">‹ Önceki ayet</Link> : <span />}
-        {next ? <Link to={next} className="accent tap">Sonraki ayet ›</Link> : <span />}
+        {prev ? <Link to={prev} replace state={canGoBack ? undefined : { direktGiris: true }} className="accent tap" data-gesture-prev data-gesture-to={prev}>‹ Önceki ayet</Link> : <span />}
+        {next ? <Link to={next} replace state={canGoBack ? undefined : { direktGiris: true }} className="accent tap" data-gesture-next data-gesture-to={next}>Sonraki ayet ›</Link> : <span />}
       </div>
       <div className="px-4 pb-4">
         <BackButton back={canGoBack ? '' : `/sure/${n}`} backState={canGoBack ? undefined : { a }} label={canGoBack ? 'Geri' : (ch?.ad ?? 'Sure')} />

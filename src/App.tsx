@@ -22,6 +22,7 @@ export default function App() {
         <div className="hidden xl:block shrink-0" style={{ width: AD_BANNER_WIDTH }} />
         <div className="flex-1 min-w-0 flex justify-center">
           <div className="w-full min-w-0 max-w-[560px] md:max-w-[700px] lg:max-w-[860px] relative">
+            <div data-gesture-surface className="kh-route-surface">
             <Routes>
               <Route path="/" element={<SurahList />} />
               <Route path="/sure/:n" element={<SurahPage />} />
@@ -32,6 +33,7 @@ export default function App() {
               <Route path="/favorilerim" element={<FavoritesPage />} />
               <Route path="/ayarlar" element={<SettingsPage />} />
             </Routes>
+            </div>
             <TabBar />
           </div>
         </div>
