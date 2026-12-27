@@ -10,6 +10,10 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.js',
+      injectRegister: false,
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'],
       manifest: {
@@ -30,17 +34,8 @@ export default defineConfig({
           { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: {
-        // Keşif is an independent static entry point; do not serve the React shell for its deep links.
-        navigateFallbackDenylist: [/\/kesif(?:\/|$)/],
+      injectManifest: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}', 'data/chapters.json'],
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => url.pathname.includes('/data/') || url.pathname.includes('/content/'),
-            handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'kuran-data', expiration: { maxEntries: 400 } },
-          },
-        ],
       },
     }),
   ],

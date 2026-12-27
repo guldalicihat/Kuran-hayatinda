@@ -25,7 +25,22 @@ function create(d){
      if(entry&&vals[entry[1]]?.has(entry[2])){mode=entry[1];q=entry[2];exact=true}
      else if(/[\p{Script=Arabic}]/u.test(q)){if(q.split(/\s+/).length>1)mode="phrase";else mode=vals.root.has(q)||Array.from(vals.root).some(x=>strip(x)===strip(q))?"root":Array.from(vals.lemma).some(x=>strip(x)===strip(q))?"lemma":"surface"}
      else return{mode:"meal",q,original,exact:true};
-   }else if(entry&&vals[entry[1]]?.has(entry[2])){mode=entry[1];q=entry[2];exact=true}
+   }else if(entry&&vals[entry[1]]?.has(entry[2])){
+     // An explicitly selected unit always wins. Resolve an unambiguous
+     // equivalent in that unit, never silently count the dictionary's unit.
+     const canonical=entry[2];
+     if(entry[1]===mode)q=canonical;
+     else if(mode==="root"&&entry[1]==="lemma"){
+       const roots=[...new Set(T.filter(t=>t[2]===canonical).map(t=>t[1]).filter(Boolean))];
+       if(roots.length===1)q=roots[0];
+       else return{mode,q,original,values:[],exact,unmapped:true};
+     }else if(vals[mode]){
+       const matches=[...vals[mode]].filter(v=>strip(v)===strip(canonical));
+       if(matches.length===1)q=matches[0];
+       else if(!exact&&matches.length)q=canonical;
+       else return{mode,q,original,values:[],exact,unmapped:true};
+     }else return{mode,q,original,forms:[],exact,unmapped:true};
+   }
    if(mode==="phrase")return{mode,q,original,forms:q.split(/\s+/).filter(Boolean),exact};
    if(mode==="prayer")return{mode,q,original,person:q,exact:true};
    const col=idx[mode]; if(col===undefined||!q)return{mode,q,original,values:[],exact};
@@ -95,7 +110,7 @@ function create(d){
  }
  const lemmaGloss = {'آيَة':'Ayet, işaret','عَلِمَ':'Bilmek','آتَى':'Vermek','رَأَى':'Görmek','سَبِيل':'Yol','كَذَّبَ':'Yalanlamak','أَمْر':'İş, emir','اتَّقَى':'Sakınmak, korunmak','فَعَلَ':'Yapmak','مَثَل':'Örnek, misal','اتَّبَعَ':'Uymak, takip etmek','هَدَى':'Yol göstermek','سَأَلَ':'Sormak, istemek','وَجَدَ':'Bulmak','أَجْر':'Karşılık, ecir','عِلْم':'Bilgi','أَكَلَ':'Yemek','قَوْل':'Söz','دِين':'Din, hesap','غَفَرَ':'Bağışlamak','مَاء':'Su','ماء':'Su','أَخَذَ':'Almak','أَهْل':'Aile, halk','عَالَم':'Âlem','عالَم':'Âlem','قَوْم':'Topluluk, kavim','سَمِعَ':'İşitmek','بَعَثَ':'Göndermek, diriltmek','جَزَى':'Karşılık vermek','حَياة':'Hayat','مَوْت':'Ölüm'};
  function glossFor(mode,value,mealData){
-   if(mode==='meal')return{label:value,kind:'Türkçe meal'};
+   if(mode==='meal'||mode==='meal-prefix')return{label:value,kind:'Türkçe meal'};
    if(mode==='lemma'&&lemmaGloss[value])return{label:lemmaGloss[value],kind:'Türkçe sözlük karşılıkları'};
    const known=DICT.find(x=>x[1]===mode&&x[2]===value);
    if(known)return{label:known[0],kind:'Tanımlı Türkçe kavram'};

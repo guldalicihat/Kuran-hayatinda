@@ -6,7 +6,7 @@ assert.equal(e.search('صبر','root',{exact:true}).n,103);
 assert.equal(e.search('رحم','root',{exact:true}).n,339);
 assert.equal(e.search('مَلَك','lemma',{exact:true}).n,88);assert.equal(e.search('شَيْطان','lemma',{exact:true}).n,88);
 assert.equal(e.search('يَوْم','lemma',{exact:true}).n,475);assert.equal(e.search('شَهْر','lemma',{exact:true}).n,21);
-assert.equal(e.search('صَلاة','lemma',{exact:true}).n,83);assert.equal(e.search('Namaz','root').n,83);
+assert.equal(e.search('صَلاة','lemma',{exact:true}).n,83);assert.equal(e.search('Namaz','root').n,99);assert.equal(e.search('Namaz','root').spec.mode,'root');assert.equal(e.search('Namaz','auto').n,83);
 assert.equal(e.search('dönüşsüzgeçersiz','root').n,0);assert.equal(e.search('2MS','prayer',{surah:11}).n,1);
 assert.equal(e.search('2MS','prayer',{surah:1}).n,0);assert(e.related(e.search('صبر','root')).length>0);
 assert.equal(e.compare(e.search('مَلَك','lemma',{exact:true}),e.search('شَيْطان','lemma',{exact:true})).difference,0);
@@ -41,3 +41,13 @@ assert.equal(e.sameFrequency(e.search('anne baba','meal-prefix',{mealData:meals}
 assert(e.glossFor('lemma','آيَة',meals).label.includes('Ayet'));
 assert(e.glossFor('lemma','عَلِمَ',meals).label==='Bilmek');
 console.log('Eşit frekans, kapsam, Türkçe karşılık ve özel filtre kontrolleri geçti.');
+
+// Explicit modes and source glosses are independent of the automatic default.
+for(const [q,m,n] of [['لهو','root',16],['غدو','root',16],['لهو','lemma',10],['غدو','lemma',5],['لهو','surface',19],['غدو','surface',0],['Melek','root',206],['Melek','lemma',152],['Sabır','lemma',73]]){const r=e.search(q,m,{exact:false});assert.equal(r.spec.mode,m);assert.equal(r.n,n)}
+assert.equal(e.search('Melek','lemma',{exact:true}).n,88);
+assert.equal(e.search('Melek','surface',{exact:true}).spec.mode,'surface');
+assert.equal(e.search('Melek','phrase',{exact:true}).spec.mode,'phrase');
+assert.equal(e.search('Melek','phrase',{exact:true}).spec.unmapped,true);
+assert.equal(e.glossFor('root','لهو',meals).label,'eğlence, oyalanma');
+assert.equal(e.glossFor('root','غدو',meals).label,'sabah vakti');
+console.log('24 mode-aware count and Turkish gloss assertions passed.');
