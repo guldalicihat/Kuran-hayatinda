@@ -41,7 +41,13 @@ main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 @media(min-width:900px){
   :root{--kh-discovery-web-nav:calc(64px + env(safe-area-inset-top))}
   body{padding-top:var(--kh-discovery-web-nav)}
-  header{padding-top:25px}
+  header{padding-top:22px;padding-bottom:22px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 10px;align-items:center}
+  header>small{grid-column:1;grid-row:1}
+  header>#install-open{grid-column:2;grid-row:1;justify-self:end;margin-top:0!important}
+  header>#theme-toggle{grid-column:3;grid-row:1;justify-self:end;margin-left:0}
+  header>h1{grid-column:1;grid-row:2;margin:0;min-width:0}
+  header>a{grid-column:2/4;grid-row:2;justify-self:end;margin-top:0!important}
+  header>p{grid-column:1/-1;grid-row:3;max-width:1100px;margin:0}
   main{width:calc(100% - 48px);padding:20px 12px 38px}
   .tabs{top:var(--kh-discovery-web-nav)}
   .tab{scroll-margin-top:calc(var(--kh-discovery-web-nav) + 70px)}
