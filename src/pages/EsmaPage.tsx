@@ -13,7 +13,7 @@ const TABS: {id: View; icon: string; title: string; subtitle: string}[] = [
   {id:'names',icon:'✧',title:'Esmâ keşfi',subtitle:'İsim, anlam, kaynak'},
   {id:'prayers',icon:'◇',title:'İhtiyaca göre dua',subtitle:'Hayatın her hâli'},
   {id:'dhikr',icon:'◎',title:'Zikir alanı',subtitle:'Anlamı anarak'},
-  {id:'daily',icon:'☀',title:'Günün esmâsı',subtitle:'Her gün bir isim'},
+  {id:'daily',icon:'☼',title:'Günün esmâsı',subtitle:'Her gün bir isim'},
 ]
 const localDay = () => {const d=new Date();return {date:d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}),index:Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}}
 const COUNT_KEY='kh:esma-counts-v1'
@@ -68,7 +68,7 @@ export default function EsmaPage(){
   function reset(){if(count===0)return;setUndo({id:selected,count});saveCount(selected,0)}
   function undoReset(){if(!undo)return;saveCount(undo.id,undo.count);setUndo(null)}
   return <div className="safe-bottom esma-page">
-    <Header title="Esmâ · Dua · Zikir" back="/" backLabel="Ana sayfa"/>
+    <Header title="Esmâ · Dua · Zikir" back="/" backLabel="Geri"/>
     <div className="esma-content">
       <section className="esma-hero">
         <div className="esma-hero-kicker">KUR’AN’DAN · GÜZEL İSİMLER</div>
