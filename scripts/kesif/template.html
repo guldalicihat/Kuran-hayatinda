@@ -215,7 +215,7 @@ $('surah').onchange=$('exact').onchange=()=>doSearch(activePrayer,false);
 async function compare(scroll=true){
  const seq=++compareSeq,o=$('compareout'),q1=$('q1').value,q2=$('q2').value,m1=$('m1').value,m2=$('m2').value,surah=$('compareSurah').value,exact=$('cExact').checked;
  compareHints();
- if(!q1.trim()){o.innerHTML='<div class="panel">İlk kelimeyi yazın.</div>';return}if(!q2.trim()){o.innerHTML='<div class="panel muted">İkinci kelimeyi yazın veya “Aynı sayıda geçenleri bul” seçeneğini kullanın.</div>';return}
+ if(!q1.trim()){o.innerHTML='<div class="panel">İlk kelimeyi yazın.</div>';return}if(!q2.trim()){if(scroll){show(q1,m1,exact,surah);return}o.innerHTML='<div class="panel muted">İkinci kelimeyi yazın veya “Aynı sayıda geçenleri bul” seçeneğini kullanın.</div>';return}
  o.innerHTML='<div class="panel">Karşılaştırılıyor…</div>';
  let x,y;try{[x,y]=await Promise.all([searchTerm(q1,m1,{exact,surah}),searchTerm(q2,m2,{exact,surah})])}catch(e){if(seq===compareSeq)o.innerHTML='<div class="panel">Meal dizini yüklenemedi; tekrar deneyin.</div>';return}
  if(seq!==compareSeq)return;
