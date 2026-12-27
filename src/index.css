@@ -210,3 +210,42 @@ html{overscroll-behavior-x:contain}
   .kh-settings-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .kh-nav-grid{grid-template-columns:minmax(260px,1.4fr) repeat(6,minmax(0,1fr))}
 }
+
+/* Ayet paylaşım kartları: her cihazda gerçek kaynak metniyle yerel PNG üretimi. */
+.kh-share-dialog{position:fixed;inset:0;margin:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:22px;width:min(96vw,920px);max-width:none;max-height:calc(100dvh - 24px);padding:18px;overflow:auto;overscroll-behavior:contain;box-shadow:0 22px 80px #081b14aa}
+.kh-share-dialog::backdrop{background:#071c17b8;backdrop-filter:blur(4px)}
+.kh-share-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.kh-share-head h2{font-size:24px;font-weight:750;margin:0;line-height:1.15}
+.kh-share-kicker{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.13em;margin-bottom:4px}
+.kh-share-close{border:1px solid var(--line);background:var(--bg);border-radius:50%;width:42px;height:42px;font-size:27px;line-height:1;display:grid;place-items:center;flex-shrink:0}
+.kh-share-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.kh-share-preview-area{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.kh-share-preview{max-width:100%;max-height:min(63vh,590px);width:auto;overflow:hidden;background:#163e32;border-radius:14px;color:#e8f5e6;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 25px #0b302627}
+.kh-share-preview>img{display:block;object-fit:contain;width:100%;height:100%;max-height:min(63vh,590px)}
+.kh-share-preview>p{padding:30px 18px;text-align:center;font-size:15px}
+.kh-share-controls{display:flex;flex-direction:column;gap:9px;min-width:0}
+.kh-share-subtitle{color:var(--muted);font-size:14px;line-height:1.5}
+.kh-share-formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.kh-share-format{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 8px;background:var(--bg);min-width:0;overflow-wrap:anywhere}
+.kh-share-format strong{font-size:13px;line-height:1.2}
+.kh-share-format small{font-size:11px;color:var(--muted);line-height:1.2}
+.kh-share-format.selected{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.kh-share-primary,.kh-share-secondary{min-height:45px;border-radius:12px;padding:10px 12px;font-weight:650;line-height:1.25;font-size:14px}
+.kh-share-primary{background:var(--accent);color:var(--on-accent)}
+.kh-share-secondary{background:var(--bg);color:var(--accent);border:1px solid var(--line)}
+.kh-share-primary:disabled,.kh-share-secondary:disabled{opacity:.45;cursor:not-allowed}
+.kh-share-text-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.kh-share-note{font-size:12px;line-height:1.45;color:var(--muted)}
+.kh-share-status{padding:10px;border-radius:10px;background:var(--accent-soft);font-size:13px;line-height:1.45;color:var(--text)}
+.kh-share-pager{display:flex;align-items:center;justify-content:center;gap:11px;font-size:13px;color:var(--muted)}
+.kh-share-pager button{min-width:44px;min-height:38px;font-size:21px;padding:4px}
+.kh-share-accessible{font-size:13px;color:var(--muted);overflow-wrap:anywhere;border-top:1px solid var(--line);padding-top:8px}
+.kh-share-accessible p{line-height:1.5;margin:5px 0}
+.kh-share-accessible p[dir=rtl]{font-family:var(--font-arabic);font-size:18px}
+.kh-share-manual{resize:vertical;min-height:112px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);width:100%;font-size:13px;color:var(--text)}
+@media(max-width:699px){
+  .kh-share-dialog{width:min(96vw,490px);max-height:calc(100dvh - 16px);padding:14px;border-radius:19px}
+  .kh-share-layout{grid-template-columns:1fr;gap:12px}
+  .kh-share-preview{max-height:310px}.kh-share-preview>img{max-height:310px}
+  .kh-share-head h2{font-size:21px}
+}

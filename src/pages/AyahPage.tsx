@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigationType, useParams } from 'react-router-dom'
 import Header, { BackButton } from '../components/Header'
+import ShareVerseDialog from '../components/ShareVerseDialog'
 import { loadChapters, loadContent, loadContentIndex, loadSurah, orderChapters, parseRef } from '../lib/data'
 import type { Ayah, Chapter, Content } from '../lib/types'
 import { useFavorites, useLastRead } from '../lib/store'
@@ -33,7 +34,7 @@ function Section({ no, title, children }: { no?: string; title: string; children
   )
 }
 
-function FavShareRow({ fav, onToggle, onShare, copied }: { fav: boolean; onToggle: () => void; onShare: () => void; copied: boolean }) {
+function FavShareRow({ fav, onToggle, onShare }: { fav: boolean; onToggle: () => void; onShare: () => void }) {
   return (
     <div className="mx-3 mb-3 flex items-center gap-2">
       <button onClick={onToggle} className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl border hairline tap ${fav ? 'bg-accent text-white border-transparent' : ''}`}>
@@ -46,7 +47,7 @@ function FavShareRow({ fav, onToggle, onShare, copied }: { fav: boolean; onToggl
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 3v12M8 7l4-4 4 4M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6" />
         </svg>
-        {copied ? 'Bağlantı kopyalandı' : 'Paylaş'}
+        Paylaş
       </button>
     </div>
   )
@@ -67,7 +68,7 @@ export default function AyahPage() {
   const { s: settings } = useSettings()
   const key = `${n}:${a}`
   const fav = isFavorite(key)
-  const [copied, setCopied] = useState(false)
+  const [shareOpen, setShareOpen] = useState(false)
   // navigatingAtRef: bkz. SurahPage'deki aynı desen — tıklama anında konumu
   // yakalayıp, tıklamayı izleyen kısa pencerede canlı dinleyicinin (DOM
   // küçülmesinin tetiklediği sahte 'scroll' olaylarıyla) bu değerin üzerine
@@ -87,7 +88,7 @@ export default function AyahPage() {
   }
   useEffect(() => {
     restoredRef.current = false
-    setContent(undefined); setAyah(undefined)
+    setShareOpen(false); setContent(undefined); setAyah(undefined)
     loadChapters().then(cs => { setChapters(cs); setCh(cs.find(c => c.n === n)) })
     loadSurah(n).then(s => setAyah(s.ayetler.find(x => x.n === a)))
     loadContentIndex().then(idx => {
@@ -113,21 +114,7 @@ export default function AyahPage() {
   const prev = a > 1 ? `/sure/${n}/${a - 1}` : prevCh ? `/sure/${prevCh.n}/${prevCh.ayet}` : null
   const next = ch && a < ch.ayet ? `/sure/${n}/${a + 1}` : nextCh ? `/sure/${nextCh.n}/1` : null
   const refName = (ref: string) => { const r = parseRef(ref); const c = r && chapters.find(x => x.n === r[0]); return c ? `${c.ad} ${r![1]}` : ref }
-  const share = async () => {
-    const url = `${SITE}/#/sure/${n}/${a}`
-    const ref = `${ch?.ad ?? ''} ${a}`
-    const title = ch ? `${ref} — Kur'an Hayatında` : "Kur'an Hayatında"
-    const text = ayah && content?.meal
-      ? `${ayah.ar}\n${ayah.okunus}\n\n"${content.meal}"\n(${ref})\n\nKur'an Hayatında —`
-      : ayah
-        ? `${ayah.ar}\n${ayah.okunus}\n\n(${ref}) — Kur'an Hayatında`
-        : title
-    if (navigator.share) {
-      try { await navigator.share({ title, text, url }) } catch { /* kullanıcı paylaşımı iptal etti */ }
-    } else {
-      try { await navigator.clipboard.writeText(`${text}\n${url}`); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch { /* pano erişimi yok */ }
-    }
-  }
+  const share = () => setShareOpen(true)
   // "Kaldığın yer" gibi ana sayfadan doğrudan ayete atlayan girişlerde tarayıcı
   // geçmişi Ayarları atlayıp doğrudan Ana sayfaya dönerdi; bu durumda Geri'yi
   // önce Sure sayfasına yönlendiriyoruz (aşağıdaki explicit `back` dalı).
@@ -144,7 +131,7 @@ export default function AyahPage() {
             <div className="divider" />
             <p className="okunus">{ayah.okunus}</p>
           </section>
-          <FavShareRow fav={fav} onToggle={() => toggle(key)} onShare={share} copied={copied} />
+          <FavShareRow fav={fav} onToggle={() => toggle(key)} onShare={share} />
           <p className="kh-swipe-tip mx-4 mb-2 text-center muted text-[12px]">Ayetler arasında sola veya sağa kaydır · Geri dönmek için sol kenardan kaydır</p>
           <div className="mx-3 mb-3 grid grid-cols-2 gap-2">
             <a href={import.meta.env.BASE_URL+'kesif/#learn=connections&ref='+key} className="text-center rounded-xl border hairline px-2 py-3 accent tap" data-testid="ayah-learning">Ayet bağlantıları</a>
@@ -235,7 +222,7 @@ export default function AyahPage() {
           </Section>
         </>
       )}
-      {ayah && <FavShareRow fav={fav} onToggle={() => toggle(key)} onShare={share} copied={copied} />}
+      {ayah && <FavShareRow fav={fav} onToggle={() => toggle(key)} onShare={share} />}
       <div className="flex justify-between px-4 py-4">
         {prev ? <Link to={prev} replace state={canGoBack ? undefined : { direktGiris: true }} className="accent tap" data-gesture-prev data-gesture-to={prev}>‹ Önceki ayet</Link> : <span />}
         {next ? <Link to={next} replace state={canGoBack ? undefined : { direktGiris: true }} className="accent tap" data-gesture-next data-gesture-to={next}>Sonraki ayet ›</Link> : <span />}
@@ -243,6 +230,12 @@ export default function AyahPage() {
       <div className="px-4 pb-4">
         <BackButton back={canGoBack ? '' : `/sure/${n}`} backState={canGoBack ? undefined : { a }} label={canGoBack ? 'Geri' : (ch?.ad ?? 'Sure')} />
       </div>
+      {shareOpen && ayah && <ShareVerseDialog
+        ready={content !== undefined}
+        onClose={() => setShareOpen(false)}
+        data={{ surah: ch?.ad ?? 'Sure '+n, surahNumber:n, ayahNumber:a, arabic:ayah.ar,
+          transliteration:ayah.okunus, meal:content?.meal, status:content?.durum, url:`${SITE}/#/sure/${n}/${a}` }}
+      /> }
     </div>
   )
 }
