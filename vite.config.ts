@@ -31,6 +31,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // Keşif is an independent static entry point; do not serve the React shell for its deep links.
+        navigateFallbackDenylist: [/\/kesif(?:\/|$)/],
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}', 'data/chapters.json'],
         runtimeCaching: [
           {
