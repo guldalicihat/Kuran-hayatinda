@@ -145,6 +145,10 @@ export default function AyahPage() {
             <p className="okunus">{ayah.okunus}</p>
           </section>
           <FavShareRow fav={fav} onToggle={() => toggle(key)} onShare={share} copied={copied} />
+          <div className="mx-3 mb-3 grid grid-cols-2 gap-2">
+            <a href={import.meta.env.BASE_URL+'kesif/#learn=connections&ref='+key} className="text-center rounded-xl border hairline px-2 py-3 accent tap" data-testid="ayah-learning">Ayet bağlantıları</a>
+            <a href={import.meta.env.BASE_URL+'kesif/#learn=notebook&ref='+key} className="text-center rounded-xl border hairline px-2 py-3 accent tap" data-testid="ayah-notebook">Deftere ekle</a>
+          </div>
         </>
       )}
       {content === undefined && <p className="p-6 text-center muted">Yükleniyor…</p>}
